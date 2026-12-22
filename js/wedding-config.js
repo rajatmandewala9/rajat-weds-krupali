@@ -21,13 +21,13 @@ window.WEDDING_CONFIG = {
     groom: {
       role: "The Groom",
       fullName: "Rajat Mandewala",
-      parents: "Son of Rajnikantbhai Mandewala & Rashmikaben Mandewala",
+      parents: "Son of Rajnikant Bhai Mandewala & Rashmika Ben Mandewala",
       photo: "assets/groom-photo.jpg"
     },
     bride: {
       role: "The Bride",
       fullName: "Krupali Gohil",
-      parents: "Daughter of Late Hemantbhai Gohil & Champaben Gohil",
+      parents: "Daughter of Late Hemant Bhai Gohil & Champa Ben Gohil",
       photo: "assets/bride-photo.jpg"
     },
     gatewayImage: "assets/gateway-desktop.jpg",
@@ -62,13 +62,13 @@ window.WEDDING_CONFIG = {
     title: "Our Family",
     groomSideTitle: "The Groom's Family",
     groomSide: [
-      { role: "Father of the Groom", name: "Rajnikantbhai Mandewala", gender: "male", photo: "assets/groom-father.jpg" },
-      { role: "Mother of the Groom", name: "Rashmikaben Mandewala", gender: "female", photo: "assets/groom-mother.jpg" }
+      { role: "Father of the Groom", name: "Rajnikant Bhai Mandewala", gender: "male", photo: "assets/groom-father.jpg" },
+      { role: "Mother of the Groom", name: "Rashmika Ben Mandewala", gender: "female", photo: "assets/groom-mother.jpg" }
     ],
     brideSideTitle: "The Bride's Family",
     brideSide: [
-      { role: "Father of the Bride", name: "Late Hemantbhai Gohil", gender: "male", photo: "assets/bride-father.jpg" },
-      { role: "Mother of the Bride", name: "Champaben Gohil", gender: "female", photo: "assets/bride-mother.jpg" }
+      { role: "Father of the Bride", name: "Late Hemant Bhai Gohil", gender: "male", photo: "assets/bride-father.jpg" },
+      { role: "Mother of the Bride", name: "Champa Ben Gohil", gender: "female", photo: "assets/bride-mother.jpg" }
     ]
   },
 
