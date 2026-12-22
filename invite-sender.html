@@ -381,7 +381,7 @@
     (function () {
       "use strict";
       const BASE_URL = window.location.hostname.endsWith("pages.dev") || window.location.hostname.endsWith("github.io")
-        ? window.location.href.replace(/invite-sender\.html.*$/i, "")
+        ? window.location.origin + window.location.pathname.replace(/\/invite-sender(?:\.html)?\/?$/i, "/")
         : "https://rajat-mandewala.pages.dev/";
       const HISTORY_KEY = "rk_invite_sender_history";
 
@@ -442,7 +442,7 @@
         const url = getInviteUrl(name);
         doorPreview.textContent = name ? `Cordially Inviting: ${name}` : "Cordially Inviting: (enter guest name)";
         linkPreview.textContent = url;
-        previewBtn.href = name ? `./?guest=${encodeURIComponent(name)}` : "./";
+        previewBtn.href = url;
         if (!msgEditedManually) {
           msgPreview.value = buildDefaultMessage(name, url);
         }
