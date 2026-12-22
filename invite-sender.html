@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Send Personal Invites — Rajat &amp; Krupali</title>
+  <title>Send Personal Invites &amp; Tracker — Rajat &amp; Krupali</title>
   <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%237a121f' stroke='%23d4a948' stroke-width='2'/%3E%3Cpath d='M16 6c3 4.5 3.4 8.2 0 13-3.4-4.8-3-8.5 0-13Z' fill='%23f2d487'/%3E%3C/svg%3E" />
 
@@ -27,6 +27,10 @@
       --whatsapp: #0d6f3b;
       --ink: #3c2118;
       --ink-muted: #6c4d3c;
+      --green-bg: #e3f5eb;
+      --green-ink: #0f6838;
+      --amber-bg: #fdf1d6;
+      --amber-ink: #8e5c0a;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -43,7 +47,7 @@
     }
 
     .wrap {
-      max-width: 680px;
+      max-width: 780px;
       margin: 0 auto;
     }
 
@@ -78,22 +82,18 @@
 
     .card {
       position: relative;
-      padding: clamp(1.5rem, 4vw, 2.2rem);
+      padding: clamp(1.4rem, 4vw, 2.2rem);
       border-radius: 20px;
       background: linear-gradient(155deg, var(--white-warm) 0%, var(--ivory) 100%);
       border: 1.6px solid var(--gold);
       box-shadow: 0 18px 46px rgba(74, 30, 16, 0.14), inset 0 0 0 5px rgba(255, 253, 247, 0.85);
     }
 
-    .card + .card {
-      margin-top: 1.5rem;
-    }
+    .card + .card { margin-top: 1.5rem; }
 
-    .field {
-      margin-bottom: 1.15rem;
-    }
+    .field { margin-bottom: 1.15rem; }
 
-    label.lbl {
+    label.lbl, span.lbl {
       display: block;
       font-size: 0.72rem;
       font-weight: 700;
@@ -104,7 +104,7 @@
     }
 
     input[type="text"],
-    input[type="tel"],
+    input[type="password"],
     textarea {
       width: 100%;
       padding: 0.78rem 0.95rem;
@@ -152,9 +152,9 @@
 
     .preview-door {
       text-align: center;
-      padding: 0.75rem 1.2rem;
+      padding: 0.78rem 1.2rem;
       border-radius: 14px;
-      background: linear-gradient(135deg, #0c5b60, #073e3b);
+      background: linear-gradient(135deg, var(--crimson), var(--maroon-deep));
       border: 1.4px solid var(--gold);
       margin-bottom: 1.15rem;
       color: #fff8eb;
@@ -177,7 +177,7 @@
     }
 
     textarea#msg-preview {
-      min-height: 165px;
+      min-height: 148px;
       font-size: 0.86rem;
       line-height: 1.5;
       resize: vertical;
@@ -229,60 +229,35 @@
       color: var(--maroon-deep);
     }
 
-    .history-head {
+    /* Live D1 Tracker Dashboard */
+    .tracker-head {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 0.8rem;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
     }
-    .history-head h2 {
+
+    .tracker-head h2 {
       font-family: "Cinzel", Georgia, serif;
-      font-size: 0.98rem;
+      font-size: 1.04rem;
       color: var(--maroon-deep);
       letter-spacing: 0.1em;
     }
-    .clear-btn {
-      border: 0;
-      background: transparent;
-      color: var(--ink-muted);
-      font-size: 0.76rem;
-      text-decoration: underline;
-      cursor: pointer;
+
+    .tracker-tools {
+      display: flex;
+      gap: 0.45rem;
     }
 
-    .history-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-    }
-    .history-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.6rem;
-      padding: 0.62rem 0.85rem;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.8);
-      border: 1px solid rgba(184, 137, 43, 0.35);
-      font-size: 0.88rem;
-    }
-    .history-item small {
-      display: block;
-      font-size: 0.72rem;
-      color: var(--ink-muted);
-    }
-    .history-actions {
-      display: flex;
-      gap: 0.4rem;
-    }
     .mini-btn {
       border: 1px solid var(--gold);
       background: var(--ivory);
       color: var(--maroon-deep);
       font-size: 0.72rem;
       font-weight: 600;
-      padding: 0.3rem 0.65rem;
+      padding: 0.34rem 0.72rem;
       border-radius: 999px;
       cursor: pointer;
       text-decoration: none;
@@ -292,9 +267,124 @@
       color: #fff;
       border-color: var(--whatsapp);
     }
+    .mini-btn--del {
+      color: var(--crimson);
+      border-color: rgba(148, 32, 45, 0.35);
+    }
+
+    .pin-gate {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding: 1rem;
+      border-radius: 14px;
+      background: rgba(122, 18, 31, 0.04);
+      border: 1px dashed rgba(184, 137, 43, 0.55);
+    }
+
+    .pin-gate p {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .pin-row {
+      display: flex;
+      gap: 0.6rem;
+    }
+    .pin-row input { flex: 1; }
+
+    .pin-error {
+      font-size: 0.8rem;
+      color: var(--crimson);
+      font-weight: 600;
+      min-height: 1em;
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.7rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .stat-box {
+      text-align: center;
+      padding: 0.8rem 0.5rem;
+      border-radius: 14px;
+      background: linear-gradient(155deg, var(--crimson), var(--maroon-deep));
+      border: 1.2px solid var(--gold);
+      color: #fff6e6;
+    }
+    .stat-box__num {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      line-height: 1.1;
+    }
+    .stat-box__label {
+      font-size: 0.64rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.88;
+      margin-top: 0.2rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid rgba(184, 137, 43, 0.38);
+      background: #fffdf8;
+    }
+
+    table.tracker-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      min-width: 560px;
+    }
+
+    table.tracker-table th,
+    table.tracker-table td {
+      padding: 0.68rem 0.78rem;
+      text-align: left;
+      border-bottom: 1px solid rgba(184, 137, 43, 0.2);
+      vertical-align: middle;
+    }
+
+    table.tracker-table th {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--maroon);
+      background: rgba(244, 228, 194, 0.45);
+    }
+
+    table.tracker-table tr:last-child td { border-bottom: 0; }
+
+    .badge {
+      display: inline-block;
+      padding: 0.18rem 0.58rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .badge--opened { background: var(--green-bg); color: var(--green-ink); }
+    .badge--pending { background: var(--amber-bg); color: var(--amber-ink); }
+
+    .sub-text {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
 
     .empty-note {
-      font-size: 0.84rem;
+      padding: 1.2rem;
+      text-align: center;
+      font-size: 0.86rem;
       font-style: italic;
       color: var(--ink-muted);
     }
@@ -319,8 +409,9 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    @media (max-width: 480px) {
+    @media (max-width: 520px) {
       .btn-row { grid-template-columns: 1fr; }
+      .pin-row { flex-direction: column; }
     }
   </style>
 </head>
@@ -329,7 +420,7 @@
     <header class="header">
       <p class="header__script">Rajat &amp; Krupali</p>
       <h1 class="header__title">Personal Invite Sender</h1>
-      <p class="header__sub">Create personalized royal WhatsApp invitation links for each guest</p>
+      <p class="header__sub">Create personalized royal WhatsApp links &amp; see who opened your invitation</p>
     </header>
 
     <section class="card" aria-label="Generate personalized WhatsApp invite">
@@ -344,10 +435,10 @@
 
       <div class="preview-door" aria-live="polite">
         <div class="preview-door__lead">Opening Doorway Preview</div>
-        <div class="preview-door__name" id="door-preview">Cordially Inviting: Your Dear Guest</div>
+        <div class="preview-door__name" id="door-preview">Cordially Inviting: (enter guest name)</div>
       </div>
 
-      <label class="lbl">Personalized Link</label>
+      <span class="lbl">Personalized Link</span>
       <div class="preview-box" id="link-preview">https://rajat-mandewala.pages.dev/</div>
 
       <div class="field" style="margin-bottom:0;">
@@ -366,12 +457,59 @@
       </div>
     </section>
 
-    <section class="card" aria-label="Recently created invite links">
-      <div class="history-head">
-        <h2>Recently Shared</h2>
-        <button type="button" class="clear-btn" id="clear-history-btn">Clear list</button>
+    <!-- Live Cloudflare D1 Guest View Tracker -->
+    <section class="card" aria-label="Live guest view tracker">
+      <div class="tracker-head">
+        <h2>Live Guest Tracker (D1)</h2>
+        <div class="tracker-tools" id="tracker-tools" hidden>
+          <button type="button" class="mini-btn" id="refresh-tracker-btn">Refresh</button>
+          <button type="button" class="mini-btn" id="lock-tracker-btn">Lock</button>
+        </div>
       </div>
-      <ul class="history-list" id="history-list"></ul>
+
+      <!-- First-time PIN setup OR unlock form -->
+      <div class="pin-gate" id="pin-gate">
+        <p id="pin-help">Loading tracker status...</p>
+        <form class="pin-row" id="pin-form">
+          <input id="pin-input" type="password" inputmode="text" placeholder="Enter private PIN (4+ chars)" autocomplete="off" required />
+          <button type="submit" class="btn btn--maroon" id="pin-submit-btn" style="padding:0.72rem 1.5rem;">Unlock</button>
+        </form>
+        <div class="pin-error" id="pin-error" role="alert"></div>
+      </div>
+
+      <!-- Unlocked live stats dashboard -->
+      <div id="tracker-dashboard" hidden>
+        <div class="stats-strip">
+          <div class="stat-box">
+            <div class="stat-box__num" id="stat-shared">0</div>
+            <div class="stat-box__label">Shared</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-box__num" id="stat-opened">0</div>
+            <div class="stat-box__label">Opened</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-box__num" id="stat-views">0</div>
+            <div class="stat-box__label">Total Views</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="tracker-table">
+            <thead>
+              <tr>
+                <th>Guest</th>
+                <th>Status</th>
+                <th>Views</th>
+                <th>Device / City</th>
+                <th>Last Opened</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="tracker-tbody"></tbody>
+          </table>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -380,10 +518,11 @@
   <script>
     (function () {
       "use strict";
+      const API_BASE = "https://rajat-krupali-tracker.rajatmandewala9.workers.dev";
       const BASE_URL = window.location.hostname.endsWith("pages.dev") || window.location.hostname.endsWith("github.io")
         ? window.location.origin + window.location.pathname.replace(/\/invite-sender(?:\.html)?\/?$/i, "/")
         : "https://rajat-mandewala.pages.dev/";
-      const HISTORY_KEY = "rk_invite_sender_history";
+      const PIN_KEY = "rk_tracker_pin";
 
       const guestInput = document.getElementById("guest-input");
       const addFamily = document.getElementById("add-family");
@@ -391,10 +530,27 @@
       const linkPreview = document.getElementById("link-preview");
       const msgPreview = document.getElementById("msg-preview");
       const previewBtn = document.getElementById("preview-invite-btn");
-      const historyList = document.getElementById("history-list");
       const toast = document.getElementById("toast");
 
+      // Tracker elements
+      const pinGate = document.getElementById("pin-gate");
+      const pinHelp = document.getElementById("pin-help");
+      const pinForm = document.getElementById("pin-form");
+      const pinInput = document.getElementById("pin-input");
+      const pinSubmit = document.getElementById("pin-submit-btn");
+      const pinError = document.getElementById("pin-error");
+      const trackerTools = document.getElementById("tracker-tools");
+      const trackerDash = document.getElementById("tracker-dashboard");
+      const trackerTbody = document.getElementById("tracker-tbody");
+
       let msgEditedManually = false;
+      let activePin = "";
+      let pinConfigured = false;
+      try { activePin = sessionStorage.getItem(PIN_KEY) || ""; } catch (_e) {}
+
+      function esc(s) {
+        return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      }
 
       function showToast(txt) {
         toast.textContent = txt;
@@ -406,9 +562,7 @@
       function getDisplayName() {
         const raw = guestInput.value.trim();
         if (!raw) return "";
-        if (addFamily.checked && !/family$/i.test(raw)) {
-          return `${raw} & Family`;
-        }
+        if (addFamily.checked && !/family$/i.test(raw)) return `${raw} & Family`;
         return raw;
       }
 
@@ -443,54 +597,217 @@
         doorPreview.textContent = name ? `Cordially Inviting: ${name}` : "Cordially Inviting: (enter guest name)";
         linkPreview.textContent = url;
         previewBtn.href = url;
-        if (!msgEditedManually) {
-          msgPreview.value = buildDefaultMessage(name, url);
+        if (!msgEditedManually) msgPreview.value = buildDefaultMessage(name, url);
+      }
+
+      function formatTime(iso) {
+        if (!iso) return "—";
+        try {
+          return new Date(iso).toLocaleString(undefined, {
+            day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"
+          });
+        } catch (_e) { return iso; }
+      }
+
+      /* ---------------- Cloudflare D1 Tracker API ---------------- */
+      async function apiFetch(path, opts = {}) {
+        const headers = { "Content-Type": "application/json", ...(opts.headers || {}) };
+        if (activePin) headers["X-Tracker-Pin"] = activePin;
+        const res = await fetch(`${API_BASE}${path}`, { ...opts, headers });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw Object.assign(new Error(data.error || "Request failed"), { status: res.status, code: data.code });
+        return data;
+      }
+
+      async function saveSharedToD1(guestName, inviteUrl) {
+        if (!activePin || !guestName) return;
+        try {
+          await apiFetch("/api/shared", {
+            method: "POST",
+            body: JSON.stringify({ guestName, inviteUrl })
+          });
+          loadStats();
+        } catch (_e) {}
+      }
+
+      async function checkStatus() {
+        pinError.textContent = "";
+        try {
+          const st = await apiFetch("/api/status");
+          pinConfigured = Boolean(st.pinConfigured);
+          if (!pinConfigured) {
+            pinGate.hidden = false;
+            trackerDash.hidden = true;
+            trackerTools.hidden = true;
+            pinHelp.textContent = "First-time setup: Choose a private PIN (4+ digits or letters). Only people with this PIN can view who opened your invitation.";
+            pinSubmit.textContent = "Set PIN";
+          } else if (activePin) {
+            await loadStats();
+          } else {
+            showPinUnlockPrompt();
+          }
+        } catch (_err) {
+          pinHelp.textContent = "Could not connect to Cloudflare D1 tracker right now.";
         }
       }
 
-      function loadHistory() {
+      function showPinUnlockPrompt(msg = "") {
+        pinGate.hidden = false;
+        trackerDash.hidden = true;
+        trackerTools.hidden = true;
+        pinHelp.textContent = "Enter your private Tracker PIN to view your live guest list and opens.";
+        pinSubmit.textContent = "Unlock";
+        pinError.textContent = msg;
+      }
+
+      async function loadStats() {
         try {
-          const arr = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
-          return Array.isArray(arr) ? arr : [];
-        } catch (_e) { return []; }
+          const data = await apiFetch("/api/stats");
+          pinGate.hidden = true;
+          trackerDash.hidden = false;
+          trackerTools.hidden = false;
+          renderStats(data.views || [], data.shared || []);
+        } catch (err) {
+          if (err.status === 401) {
+            activePin = "";
+            try { sessionStorage.removeItem(PIN_KEY); } catch (_e) {}
+            showPinUnlockPrompt("Incorrect PIN. Please try again.");
+          } else {
+            showToast("Failed to load stats.");
+          }
+        }
       }
 
-      function saveHistoryItem(name, url) {
-        if (!name) return;
-        const list = loadHistory().filter((x) => x.name !== name);
-        list.unshift({ name, url, time: new Date().toLocaleString() });
-        try { localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 40))); } catch (_e) {}
-        renderHistory();
-      }
+      function renderStats(views, shared) {
+        // Merge shared invites + opened views by guest_name
+        const map = new Map();
+        for (const s of shared) {
+          map.set(s.guest_name, {
+            name: s.guest_name,
+            url: s.invite_url || getInviteUrl(s.guest_name),
+            sharedAt: s.created_at,
+            views: 0,
+            device: "",
+            city: "",
+            lastOpened: null
+          });
+        }
+        for (const v of views) {
+          const existing = map.get(v.guest_name) || {
+            name: v.guest_name,
+            url: getInviteUrl(v.guest_name),
+            sharedAt: null
+          };
+          existing.views = Number(v.open_count || 0);
+          existing.device = v.last_device || "";
+          existing.city = v.last_city || "";
+          existing.lastOpened = v.last_opened_at;
+          existing.firstOpened = v.first_opened_at;
+          map.set(v.guest_name, existing);
+        }
 
-      function renderHistory() {
-        const list = loadHistory();
-        if (!list.length) {
-          historyList.innerHTML = `<li class="empty-note">Guests you share with will appear here for easy reference.</li>`;
+        const rows = [...map.values()].sort((a, b) => {
+          const ta = new Date(a.lastOpened || a.sharedAt || 0).getTime();
+          const tb = new Date(b.lastOpened || b.sharedAt || 0).getTime();
+          return tb - ta;
+        });
+
+        const openedCount = rows.filter((r) => r.views > 0).length;
+        const totalViews = rows.reduce((sum, r) => sum + r.views, 0);
+
+        document.getElementById("stat-shared").textContent = String(rows.length);
+        document.getElementById("stat-opened").textContent = String(openedCount);
+        document.getElementById("stat-views").textContent = String(totalViews);
+
+        if (!rows.length) {
+          trackerTbody.innerHTML = `<tr><td colspan="6" class="empty-note">No guests tracked yet. Share your first personalized link above!</td></tr>`;
           return;
         }
-        historyList.innerHTML = list.map((item) => {
-          const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-          const wa = getWaUrl(buildDefaultMessage(item.name, item.url));
+
+        trackerTbody.innerHTML = rows.map((r) => {
+          const isOpened = r.views > 0;
+          const wa = getWaUrl(buildDefaultMessage(r.name, r.url));
           return `
-            <li class="history-item">
-              <div>
-                <strong>${esc(item.name)}</strong>
-                <small>${esc(item.time)}</small>
-              </div>
-              <div class="history-actions">
-                <a class="mini-btn mini-btn--wa" href="${wa}" target="_blank" rel="noopener">WhatsApp</a>
-                <button type="button" class="mini-btn js-copy-hist" data-url="${esc(item.url)}">Copy</button>
-              </div>
-            </li>`;
+            <tr>
+              <td>
+                <strong>${esc(r.name)}</strong>
+                ${r.firstOpened ? `<span class="sub-text">First: ${esc(formatTime(r.firstOpened))}</span>` : ""}
+              </td>
+              <td><span class="badge ${isOpened ? "badge--opened" : "badge--pending"}">${isOpened ? "Opened" : "Pending"}</span></td>
+              <td><strong>${r.views}</strong></td>
+              <td>
+                ${esc(r.device || "—")}
+                ${r.city ? `<span class="sub-text">${esc(r.city)}</span>` : ""}
+              </td>
+              <td>${esc(formatTime(r.lastOpened))}</td>
+              <td>
+                <div style="display:flex;gap:0.35rem;flex-wrap:nowrap;">
+                  <a class="mini-btn mini-btn--wa" href="${wa}" target="_blank" rel="noopener">WA</a>
+                  <button type="button" class="mini-btn js-copy-row" data-url="${esc(r.url)}">Link</button>
+                  <button type="button" class="mini-btn mini-btn--del js-del-row" data-name="${esc(r.name)}">×</button>
+                </div>
+              </td>
+            </tr>`;
         }).join("");
 
-        historyList.querySelectorAll(".js-copy-hist").forEach((b) => {
+        trackerTbody.querySelectorAll(".js-copy-row").forEach((b) => {
           b.addEventListener("click", async () => {
             try { await navigator.clipboard.writeText(b.dataset.url); showToast("Guest link copied!"); } catch (_e) {}
           });
         });
+
+        trackerTbody.querySelectorAll(".js-del-row").forEach((b) => {
+          b.addEventListener("click", async () => {
+            const name = b.dataset.name;
+            if (!confirm(`Remove "${name}" from the tracker?`)) return;
+            try {
+              await Promise.all([
+                apiFetch("/api/delete", { method: "POST", body: JSON.stringify({ guestName: name, table: "views" }) }),
+                apiFetch("/api/delete", { method: "POST", body: JSON.stringify({ guestName: name, table: "shared" }) })
+              ]);
+              showToast(`Removed ${name}`);
+              loadStats();
+            } catch (_e) {
+              showToast("Delete failed.");
+            }
+          });
+        });
       }
+
+      /* ---------------- Events ---------------- */
+      pinForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const entered = pinInput.value.trim();
+        pinError.textContent = "";
+        if (entered.length < 4) {
+          pinError.textContent = "Please enter at least 4 characters.";
+          return;
+        }
+        try {
+          if (!pinConfigured) {
+            await apiFetch("/api/setup-pin", { method: "POST", body: JSON.stringify({ pin: entered }) });
+            pinConfigured = true;
+            showToast("Private PIN saved!");
+          }
+          activePin = entered;
+          try { sessionStorage.setItem(PIN_KEY, activePin); } catch (_e) {}
+          pinInput.value = "";
+          await loadStats();
+        } catch (err) {
+          pinError.textContent = err.message || "Could not unlock tracker.";
+        }
+      });
+
+      document.getElementById("refresh-tracker-btn").addEventListener("click", () => {
+        loadStats();
+        showToast("Tracker refreshed!");
+      });
+
+      document.getElementById("lock-tracker-btn").addEventListener("click", () => {
+        activePin = "";
+        try { sessionStorage.removeItem(PIN_KEY); } catch (_e) {}
+        showPinUnlockPrompt();
+      });
 
       guestInput.addEventListener("input", () => { msgEditedManually = false; updatePreviews(); });
       addFamily.addEventListener("change", () => { msgEditedManually = false; updatePreviews(); });
@@ -505,14 +822,16 @@
         }
         const url = getInviteUrl(name);
         const text = msgPreview.value.trim() || buildDefaultMessage(name, url);
-        saveHistoryItem(name, url);
+        saveSharedToD1(name, url);
         window.open(getWaUrl(text), "_blank", "noopener");
       });
 
       document.getElementById("copy-link-btn").addEventListener("click", async () => {
-        const url = getInviteUrl(getDisplayName());
+        const name = getDisplayName();
+        const url = getInviteUrl(name);
         try {
           await navigator.clipboard.writeText(url);
+          if (name) saveSharedToD1(name, url);
           showToast("Personalized link copied!");
         } catch (_e) {
           showToast("Select and copy the link box above.");
@@ -528,14 +847,8 @@
         }
       });
 
-      document.getElementById("clear-history-btn").addEventListener("click", () => {
-        try { localStorage.removeItem(HISTORY_KEY); } catch (_e) {}
-        renderHistory();
-        showToast("History cleared.");
-      });
-
       updatePreviews();
-      renderHistory();
+      checkStatus();
     })();
   </script>
 </body>

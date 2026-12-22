@@ -193,13 +193,31 @@
     setText("gate-kicker", cfg.couple.tagline);
     setText("gate-names", cfg.couple.displayTitle);
 
-    // Personalized Guest Greeting (?guest=Amit+Uncle+%26+Family)
+    // Personalized Guest Greeting (?guest=Amit+Uncle+%26+Family) + silent D1 view log
     const guestParam = (new URLSearchParams(window.location.search).get("guest") || "").trim();
     const guestWrap = document.getElementById("gate-guest-welcome");
     const guestNameEl = document.getElementById("gate-guest-name");
     if (guestParam && guestWrap && guestNameEl) {
-      guestNameEl.textContent = guestParam.slice(0, 80);
+      const cleanGuest = guestParam.slice(0, 80);
+      guestNameEl.textContent = cleanGuest;
       guestWrap.hidden = false;
+
+      // Silent, non-blocking view log (once per browser session so refreshes don't double-count)
+      if (cfg.trackerApiUrl && !window.__svTracked) {
+        window.__svTracked = true;
+        const sessKey = `sv_tracked_${cleanGuest.toLowerCase()}`;
+        let already = false;
+        try { already = sessionStorage.getItem(sessKey) === "1"; } catch (_e) {}
+        if (!already) {
+          try { sessionStorage.setItem(sessKey, "1"); } catch (_e) {}
+          fetch(`${cfg.trackerApiUrl.replace(/\/$/, "")}/api/track`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ guest: cleanGuest }),
+            keepalive: true
+          }).catch(() => {});
+        }
+      }
     }
 
     // Hero

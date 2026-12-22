@@ -138,5 +138,8 @@ window.WEDDING_CONFIG = {
     /** Plays assets/music.mp3 on Open Invitation; falls back to soft ambient synth if unavailable. */
     src: "assets/music.mp3",
     label: "Music"
-  }
+  },
+
+  /** Cloudflare D1 Guest Tracker Worker API URL (leave empty to disable view logging). */
+  trackerApiUrl: "https://rajat-krupali-tracker.rajatmandewala9.workers.dev"
 };
