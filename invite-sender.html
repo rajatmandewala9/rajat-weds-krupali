@@ -864,6 +864,10 @@
         const text = msgPreview.value.trim() || buildDefaultMessage(name, url);
         saveSharedToD1(name, url);
         window.open(getWaUrl(text), "_blank", "noopener");
+        guestInput.value = "";
+        msgEditedManually = false;
+        updatePreviews();
+        guestInput.focus();
       });
 
       document.getElementById("copy-link-btn").addEventListener("click", async () => {
