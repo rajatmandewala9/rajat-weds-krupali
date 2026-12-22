@@ -619,7 +619,7 @@
       }
 
       function getWaUrl(text) {
-        return `https://wa.me/?text=${encodeURIComponent(text)}`;
+        return `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
       }
 
       function updatePreviews() {
