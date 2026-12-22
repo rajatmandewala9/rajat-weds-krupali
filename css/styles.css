@@ -502,12 +502,13 @@ textarea {
   border-color: var(--gold-bright);
 }
 
-.btn-save-card {
+.btn-outline.btn-save-card {
   border-color: var(--maroon);
   color: var(--maroon-deep);
 }
-.btn-save-card:hover {
+.btn-outline.btn-save-card:hover {
   background: var(--maroon-deep);
+  border-color: var(--maroon-deep);
   color: #fff6e6;
 }
 

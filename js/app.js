@@ -1077,7 +1077,11 @@
       const btn = document.getElementById("cinema-btn");
       const label = document.getElementById("cinema-label");
       const icon = document.getElementById("cinema-icon");
-      if (btn) btn.classList.toggle("is-active-mode", playing);
+      if (btn) {
+        btn.classList.toggle("is-active-mode", playing);
+        btn.setAttribute("aria-label", playing ? "Pause auto-scroll cinema tour" : "Play auto-scroll cinema tour");
+        btn.setAttribute("title", playing ? "Pause Cinema Mode" : "Play Cinema Mode");
+      }
       if (label) label.textContent = playing ? "Pause" : "Play";
       if (icon) {
         icon.innerHTML = playing
