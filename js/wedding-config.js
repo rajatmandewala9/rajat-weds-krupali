@@ -27,7 +27,7 @@ window.WEDDING_CONFIG = {
     bride: {
       role: "The Bride",
       fullName: "Krupali Gohil",
-      parents: "Daughter of Hemant Gohil & Champa Gohil",
+      parents: "Daughter of Late Hemant Gohil & Champa Gohil",
       photo: "assets/bride-photo.jpg"
     },
     gatewayImage: "assets/gateway-desktop.jpg",
@@ -67,7 +67,7 @@ window.WEDDING_CONFIG = {
     ],
     brideSideTitle: "The Bride's Family",
     brideSide: [
-      { role: "Father of the Bride", name: "Hemant Gohil", gender: "male", photo: "assets/bride-father.jpg" },
+      { role: "Father of the Bride", name: "Late Hemant Gohil", gender: "male", photo: "assets/bride-father.jpg" },
       { role: "Mother of the Bride", name: "Champa Gohil", gender: "female", photo: "assets/bride-mother.jpg" }
     ]
   },
