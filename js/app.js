@@ -193,6 +193,15 @@
     setText("gate-kicker", cfg.couple.tagline);
     setText("gate-names", cfg.couple.displayTitle);
 
+    // Personalized Guest Greeting (?guest=Amit+Uncle+%26+Family)
+    const guestParam = (new URLSearchParams(window.location.search).get("guest") || "").trim();
+    const guestWrap = document.getElementById("gate-guest-welcome");
+    const guestNameEl = document.getElementById("gate-guest-name");
+    if (guestParam && guestWrap && guestNameEl) {
+      guestNameEl.textContent = guestParam.slice(0, 80);
+      guestWrap.hidden = false;
+    }
+
     // Hero
     setSrc("hero-img", cfg.couple.heroImage);
     setText("hero-invocation", cfg.invocation);
