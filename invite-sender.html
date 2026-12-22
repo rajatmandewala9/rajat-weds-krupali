@@ -272,34 +272,53 @@
       border-color: rgba(148, 32, 45, 0.35);
     }
 
-    .pin-gate {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      padding: 1rem;
-      border-radius: 14px;
-      background: rgba(122, 18, 31, 0.04);
-      border: 1px dashed rgba(184, 137, 43, 0.55);
+    /* Full-page Royal PIN Lock Screen */
+    .page-lock {
+      max-width: 440px;
+      margin: 4vh auto 0;
+      text-align: center;
     }
 
-    .pin-gate p {
-      font-size: 0.88rem;
+    .page-lock__icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 0.9rem;
+      border-radius: 50%;
+      background: linear-gradient(145deg, var(--crimson), var(--maroon-deep));
+      border: 2px solid var(--gold);
+      color: var(--gold-bright);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 24px rgba(94, 17, 27, 0.24);
+    }
+
+    .page-lock__desc {
+      margin: 0.45rem 0 1.25rem;
+      font-size: 0.9rem;
+      line-height: 1.5;
       color: var(--ink-muted);
-      line-height: 1.45;
     }
 
     .pin-row {
       display: flex;
-      gap: 0.6rem;
+      flex-direction: column;
+      gap: 0.7rem;
     }
-    .pin-row input { flex: 1; }
+    .pin-row input {
+      text-align: center;
+      letter-spacing: 0.24em;
+      font-size: 1.05rem;
+    }
 
     .pin-error {
-      font-size: 0.8rem;
+      margin-top: 0.6rem;
+      font-size: 0.82rem;
       color: var(--crimson);
       font-weight: 600;
-      min-height: 1em;
+      min-height: 1.1em;
     }
+
+    [hidden] { display: none !important; }
 
     .stats-strip {
       display: grid;
@@ -423,6 +442,29 @@
       <p class="header__sub">Create personalized royal WhatsApp links &amp; see who opened your invitation</p>
     </header>
 
+    <!-- Full-Page Private PIN Gate (Protects Sender + Tracker) -->
+    <section class="card page-lock" id="pin-gate" aria-label="Enter private PIN to unlock">
+      <div class="page-lock__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="11" width="16" height="10" rx="2.5"/>
+          <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+        </svg>
+      </div>
+      <h2 style="font-family:'Cinzel',Georgia,serif;font-size:1.12rem;color:var(--maroon-deep);letter-spacing:0.12em;">PRIVATE ACCESS</h2>
+      <p class="page-lock__desc" id="pin-help">Checking security status...</p>
+      <form class="pin-row" id="pin-form">
+        <input id="pin-input" type="password" inputmode="text" placeholder="Enter PIN" autocomplete="off" required />
+        <button type="submit" class="btn btn--maroon" id="pin-submit-btn" style="width:100%;padding:0.86rem 1.4rem;">Unlock Page</button>
+      </form>
+      <div class="pin-error" id="pin-error" role="alert"></div>
+    </section>
+
+    <!-- Protected Main Console (Hidden until unlocked with PIN) -->
+    <div id="protected-console" hidden>
+    <div style="display:flex;justify-content:flex-end;margin-bottom:0.85rem;">
+      <button type="button" class="mini-btn" id="lock-page-btn">Lock Page</button>
+    </div>
+
     <section class="card" aria-label="Generate personalized WhatsApp invite">
       <div class="field">
         <label class="lbl" for="guest-input">Guest Name</label>
@@ -461,24 +503,14 @@
     <section class="card" aria-label="Live guest view tracker">
       <div class="tracker-head">
         <h2>Live Guest Tracker (D1)</h2>
-        <div class="tracker-tools" id="tracker-tools" hidden>
+        <div class="tracker-tools" id="tracker-tools">
           <button type="button" class="mini-btn" id="refresh-tracker-btn">Refresh</button>
           <button type="button" class="mini-btn" id="lock-tracker-btn">Lock</button>
         </div>
       </div>
 
-      <!-- First-time PIN setup OR unlock form -->
-      <div class="pin-gate" id="pin-gate">
-        <p id="pin-help">Loading tracker status...</p>
-        <form class="pin-row" id="pin-form">
-          <input id="pin-input" type="password" inputmode="text" placeholder="Enter private PIN (4+ chars)" autocomplete="off" required />
-          <button type="submit" class="btn btn--maroon" id="pin-submit-btn" style="padding:0.72rem 1.5rem;">Unlock</button>
-        </form>
-        <div class="pin-error" id="pin-error" role="alert"></div>
-      </div>
-
       <!-- Unlocked live stats dashboard -->
-      <div id="tracker-dashboard" hidden>
+      <div id="tracker-dashboard">
         <div class="stats-strip">
           <div class="stat-box">
             <div class="stat-box__num" id="stat-shared">0</div>
@@ -511,6 +543,7 @@
         </div>
       </div>
     </section>
+    </div>
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -534,13 +567,12 @@
 
       // Tracker elements
       const pinGate = document.getElementById("pin-gate");
+      const protectedConsole = document.getElementById("protected-console");
       const pinHelp = document.getElementById("pin-help");
       const pinForm = document.getElementById("pin-form");
       const pinInput = document.getElementById("pin-input");
       const pinSubmit = document.getElementById("pin-submit-btn");
       const pinError = document.getElementById("pin-error");
-      const trackerTools = document.getElementById("tracker-tools");
-      const trackerDash = document.getElementById("tracker-dashboard");
       const trackerTbody = document.getElementById("tracker-tbody");
 
       let msgEditedManually = false;
@@ -630,42 +662,48 @@
         } catch (_e) {}
       }
 
+      function showLockedScreen(helpText, btnLabel, errMsg = "") {
+        pinGate.hidden = false;
+        protectedConsole.hidden = true;
+        pinHelp.textContent = helpText;
+        pinSubmit.textContent = btnLabel;
+        pinError.textContent = errMsg;
+        setTimeout(() => pinInput.focus(), 60);
+      }
+
       async function checkStatus() {
         pinError.textContent = "";
         try {
           const st = await apiFetch("/api/status");
           pinConfigured = Boolean(st.pinConfigured);
           if (!pinConfigured) {
-            pinGate.hidden = false;
-            trackerDash.hidden = true;
-            trackerTools.hidden = true;
-            pinHelp.textContent = "First-time setup: Choose a private PIN (4+ digits or letters). Only people with this PIN can view who opened your invitation.";
-            pinSubmit.textContent = "Set PIN";
+            showLockedScreen(
+              "First-time setup: Choose a private PIN (4+ digits or letters) to lock this entire page and your guest tracker.",
+              "Set PIN & Unlock"
+            );
           } else if (activePin) {
             await loadStats();
           } else {
             showPinUnlockPrompt();
           }
         } catch (_err) {
-          pinHelp.textContent = "Could not connect to Cloudflare D1 tracker right now.";
+          showLockedScreen("Could not reach the Cloudflare D1 security service right now. Please try again.", "Retry");
         }
       }
 
       function showPinUnlockPrompt(msg = "") {
-        pinGate.hidden = false;
-        trackerDash.hidden = true;
-        trackerTools.hidden = true;
-        pinHelp.textContent = "Enter your private Tracker PIN to view your live guest list and opens.";
-        pinSubmit.textContent = "Unlock";
-        pinError.textContent = msg;
+        showLockedScreen(
+          "Enter your private PIN to unlock the Invite Sender and Live Guest Tracker.",
+          "Unlock Page",
+          msg
+        );
       }
 
       async function loadStats() {
         try {
           const data = await apiFetch("/api/stats");
           pinGate.hidden = true;
-          trackerDash.hidden = false;
-          trackerTools.hidden = false;
+          protectedConsole.hidden = false;
           renderStats(data.views || [], data.shared || []);
         } catch (err) {
           if (err.status === 401) {
@@ -803,11 +841,13 @@
         showToast("Tracker refreshed!");
       });
 
-      document.getElementById("lock-tracker-btn").addEventListener("click", () => {
+      const lockAll = () => {
         activePin = "";
         try { sessionStorage.removeItem(PIN_KEY); } catch (_e) {}
         showPinUnlockPrompt();
-      });
+      };
+      document.getElementById("lock-tracker-btn").addEventListener("click", lockAll);
+      document.getElementById("lock-page-btn").addEventListener("click", lockAll);
 
       guestInput.addEventListener("input", () => { msgEditedManually = false; updatePreviews(); });
       addFamily.addEventListener("change", () => { msgEditedManually = false; updatePreviews(); });
