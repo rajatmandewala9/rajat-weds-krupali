@@ -827,8 +827,323 @@
     showToast._id = setTimeout(() => t.classList.remove("is-visible"), 3000);
   }
 
+  /* ------------------------------------------------------------------
+     "Save Invite as Image" (1080×1920 Royal Vertical Card PNG)
+     ------------------------------------------------------------------ */
+  async function generateInviteCardPNG() {
+    showToast("Creating your royal invitation card...");
+    try {
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+    } catch (_e) {}
+
+    const W = 1080;
+    const H = 1920;
+    const c = document.createElement("canvas");
+    c.width = W;
+    c.height = H;
+    const ctx = c.getContext("2d");
+
+    // Rich handmade parchment base
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, "#FCF6E9");
+    bg.addColorStop(0.5, "#F4E4C2");
+    bg.addColorStop(1, "#ECD4A2");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle radial vignette
+    const vig = ctx.createRadialGradient(W / 2, H / 2, 260, W / 2, H / 2, 1180);
+    vig.addColorStop(0, "rgba(255,253,245,0.22)");
+    vig.addColorStop(1, "rgba(122,42,24,0.18)");
+    ctx.fillStyle = vig;
+    ctx.fillRect(0, 0, W, H);
+
+    // Double ornate gold border + corner diamonds
+    ctx.strokeStyle = "#C4953A";
+    ctx.lineWidth = 6;
+    ctx.strokeRect(38, 38, W - 76, H - 76);
+    ctx.strokeStyle = "rgba(122, 18, 31, 0.52)";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(56, 56, W - 112, H - 112);
+
+    const drawDiamond = (x, y, s, color) => {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(x, y - s);
+      ctx.lineTo(x + s, y);
+      ctx.lineTo(x, y + s);
+      ctx.lineTo(x - s, y);
+      ctx.closePath();
+      ctx.fill();
+    };
+    [[56, 56], [W - 56, 56], [56, H - 56], [W - 56, H - 56]].forEach(([x, y]) =>
+      drawDiamond(x, y, 14, "#B8892B")
+    );
+
+    const drawDivider = (y, halfW = 190) => {
+      ctx.strokeStyle = "#B8892B";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(W / 2 - halfW, y);
+      ctx.lineTo(W / 2 - 22, y);
+      ctx.moveTo(W / 2 + 22, y);
+      ctx.lineTo(W / 2 + halfW, y);
+      ctx.stroke();
+      drawDiamond(W / 2, y, 9, "#B8892B");
+    };
+
+    const drawWrapped = (text, y, maxW, lineH) => {
+      const words = text.split(/\s+/);
+      let line = "";
+      let cy = y;
+      for (const word of words) {
+        const test = line ? `${line} ${word}` : word;
+        if (ctx.measureText(test).width > maxW && line) {
+          ctx.fillText(line, W / 2, cy);
+          line = word;
+          cy += lineH;
+        } else {
+          line = test;
+        }
+      }
+      if (line) ctx.fillText(line, W / 2, cy);
+      return cy;
+    };
+
+    // Draw top arched hero palace vignette
+    await new Promise((resolve) => {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => {
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(104, 154, W - 208, 490, [280, 280, 26, 26]);
+        ctx.clip();
+        const scale = Math.max((W - 208) / img.width, 490 / img.height);
+        const rw = img.width * scale;
+        const rh = img.height * scale;
+        ctx.drawImage(img, (W - rw) / 2, 154 + (490 - rh) * 0.42, rw, rh);
+        ctx.restore();
+
+        ctx.strokeStyle = "#C4953A";
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.roundRect(104, 154, W - 208, 490, [280, 280, 26, 26]);
+        ctx.stroke();
+        resolve();
+      };
+      img.onerror = resolve;
+      img.src = cfg.couple.heroImage;
+    });
+
+    ctx.textAlign = "center";
+
+    // Top Invocation
+    ctx.fillStyle = "#5E111B";
+    ctx.font = '600 32px "Noto Serif Devanagari", Georgia, serif';
+    ctx.fillText(cfg.invocation, W / 2, 118);
+
+    // Optional personal guest greeting from ?guest=
+    const guestParam = (new URLSearchParams(window.location.search).get("guest") || "").trim();
+    let y = 716;
+    if (guestParam) {
+      ctx.fillStyle = "#87601A";
+      ctx.font = '600 22px "DM Sans", sans-serif';
+      ctx.fillText("CORDIALLY INVITING", W / 2, y);
+      y += 42;
+      ctx.fillStyle = "#7A121F";
+      ctx.font = 'italic 600 38px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText(guestParam.slice(0, 54), W / 2, y);
+      y += 58;
+    }
+
+    // THE WEDDING OF + Couple Script
+    ctx.fillStyle = "#87601A";
+    ctx.font = '600 26px "Cinzel", Georgia, serif';
+    ctx.fillText("THE WEDDING OF", W / 2, y);
+
+    y += 126;
+    ctx.fillStyle = "#5E111B";
+    ctx.font = '400 118px "Great Vibes", cursive';
+    ctx.fillText(cfg.couple.displayTitle, W / 2, y);
+
+    y += 48;
+    drawDivider(y, 210);
+
+    // Couple + Parents
+    y += 64;
+    ctx.fillStyle = "#5E111B";
+    ctx.font = '700 34px "Cinzel", Georgia, serif';
+    ctx.fillText(cfg.couple.groom.fullName.toUpperCase(), W / 2, y);
+    y += 40;
+    ctx.fillStyle = "#6C4D3C";
+    ctx.font = 'italic 500 27px "Cormorant Garamond", Georgia, serif';
+    drawWrapped(cfg.couple.groom.parents, y, 820, 34);
+
+    y += 56;
+    ctx.fillStyle = "#B8892B";
+    ctx.font = 'italic 600 34px "Cormorant Garamond", Georgia, serif';
+    ctx.fillText("&", W / 2, y);
+
+    y += 54;
+    ctx.fillStyle = "#5E111B";
+    ctx.font = '700 34px "Cinzel", Georgia, serif';
+    ctx.fillText(cfg.couple.bride.fullName.toUpperCase(), W / 2, y);
+    y += 40;
+    ctx.fillStyle = "#6C4D3C";
+    ctx.font = 'italic 500 27px "Cormorant Garamond", Georgia, serif';
+    drawWrapped(cfg.couple.bride.parents, y, 820, 34);
+
+    // Maroon Date Ribbon Box
+    y += 66;
+    ctx.fillStyle = "#6C1927";
+    ctx.beginPath();
+    ctx.roundRect(120, y, W - 240, 128, 22);
+    ctx.fill();
+    ctx.strokeStyle = "#D4A948";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    ctx.fillStyle = "#F2D487";
+    ctx.font = '600 24px "Cinzel", Georgia, serif';
+    ctx.fillText("SAVE THE DATE", W / 2, y + 48);
+    ctx.fillStyle = "#FFF8EB";
+    ctx.font = '700 40px "Cinzel", Georgia, serif';
+    ctx.fillText(cfg.weddingDate.bannerDate, W / 2, y + 98);
+
+    // Event Timings
+    y += 188;
+    const events = cfg.eventsSection.events || [];
+    for (const ev of events) {
+      ctx.fillStyle = "#87601A";
+      ctx.font = '700 24px "Cinzel", Georgia, serif';
+      ctx.fillText(`${ev.plaqueTitle} ${ev.plaqueSubtitle}`, W / 2, y);
+      y += 42;
+      ctx.fillStyle = "#5E111B";
+      ctx.font = '600 36px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText(`${ev.timeLabel === "MUHURAT:" ? "Muhurat: " : ""}${ev.time}`, W / 2, y);
+      y += 58;
+    }
+
+    drawDivider(y - 12, 180);
+
+    // Venue Address
+    y += 40;
+    ctx.fillStyle = "#87601A";
+    ctx.font = '600 22px "DM Sans", sans-serif';
+    ctx.fillText("VENUE", W / 2, y);
+    y += 46;
+    ctx.fillStyle = "#5E111B";
+    ctx.font = '700 32px "Cinzel", Georgia, serif';
+    ctx.fillText(cfg.venue.name, W / 2, y);
+    y += 44;
+    ctx.fillStyle = "#3C2118";
+    ctx.font = '500 30px "Cormorant Garamond", Georgia, serif';
+    y = drawWrapped(cfg.venue.address, y, 800, 38);
+
+    // Footer blessing & hashtag
+    ctx.fillStyle = "#B8892B";
+    ctx.font = '400 50px "Great Vibes", cursive';
+    ctx.fillText(cfg.footer.blessing, W / 2, H - 150);
+
+    ctx.fillStyle = "#7A121F";
+    ctx.font = '700 28px "Cinzel", Georgia, serif';
+    ctx.fillText(cfg.footer.hashtag, W / 2, H - 96);
+
+    try {
+      const url = c.toDataURL("image/png");
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Rajat-and-Krupali-Wedding-Invite.png";
+      a.click();
+      showToast("Wedding card PNG saved to your device!");
+    } catch (_err) {
+      showToast("Could not export PNG — please try from a browser tab.");
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     Auto-Scroll "Cinema Mode" Tour
+     ------------------------------------------------------------------ */
+  const Cinema = {
+    active: false,
+    rafId: null,
+    lastTs: 0,
+    speedPxPerSec: 88,
+
+    setUI(playing) {
+      const btn = document.getElementById("cinema-btn");
+      const label = document.getElementById("cinema-label");
+      const icon = document.getElementById("cinema-icon");
+      if (btn) btn.classList.toggle("is-active-mode", playing);
+      if (label) label.textContent = playing ? "Pause" : "Play";
+      if (icon) {
+        icon.innerHTML = playing
+          ? `<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>`
+          : `<polygon points="6 4 20 12 6 20 6 4"/>`;
+      }
+    },
+
+    stop(silent = false) {
+      if (!this.active) return;
+      this.active = false;
+      if (this.rafId) cancelAnimationFrame(this.rafId);
+      this.setUI(false);
+      if (!silent) showToast("Cinema mode paused");
+    },
+
+    start() {
+      if (this.active) return;
+      // If near the bottom, smoothly jump to Hero first
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      if (window.scrollY >= maxScroll - 24) {
+        window.scrollTo({ top: 0, behavior: "auto" });
+      }
+      this.active = true;
+      this.lastTs = 0;
+      this.setUI(true);
+      Music.start();
+      showToast("Cinema Mode playing — scroll anytime to pause");
+
+      const step = (ts) => {
+        if (!this.active) return;
+        if (!this.lastTs) this.lastTs = ts;
+        const dt = Math.min((ts - this.lastTs) / 1000, 0.08);
+        this.lastTs = ts;
+
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        if (window.scrollY >= max - 2) {
+          this.active = false;
+          this.setUI(false);
+          Particles.celebrate(window.innerWidth / 2, window.innerHeight * 0.45, 56);
+          return;
+        }
+        window.scrollBy({ top: this.speedPxPerSec * dt, left: 0, behavior: "instant" });
+        this.rafId = requestAnimationFrame(step);
+      };
+      this.rafId = requestAnimationFrame(step);
+    },
+
+    toggle() {
+      this.active ? this.stop() : this.start();
+    }
+  };
+
   function initUtilities() {
     document.getElementById("music-btn")?.addEventListener("click", () => Music.toggle());
+
+    // Cinema Mode button + smart pause on manual user scroll
+    document.getElementById("cinema-btn")?.addEventListener("click", () => Cinema.toggle());
+    ["wheel", "touchmove", "keydown"].forEach((ev) => {
+      window.addEventListener(ev, () => { if (Cinema.active) Cinema.stop(true); }, { passive: true });
+    });
+
+    // Save Invite as PNG buttons (Countdown + Footer)
+    document.querySelectorAll(".js-save-card-btn").forEach((b) => {
+      b.addEventListener("click", () => generateInviteCardPNG());
+    });
 
     // Tap-to-Shower Petals & Soft Temple Bell Chime
     const showerBlessings = (e) => {

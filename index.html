@@ -109,11 +109,15 @@
     </div>
   </div>
 
-  <!-- Floating Music, Petal Shower & Share Controls -->
+  <!-- Floating Music, Cinema Mode, Petal Shower & Share Controls -->
   <div class="floating-controls">
     <button type="button" class="fab-pill" id="music-btn" aria-label="Toggle background music">
       <span class="music-bars" aria-hidden="true"><span></span><span></span><span></span></span>
       <span id="music-label">Music</span>
+    </button>
+    <button type="button" class="fab-pill" id="cinema-btn" aria-label="Play auto-scroll cinema tour" title="Play Cinema Mode">
+      <svg id="cinema-icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+      <span id="cinema-label">Play</span>
     </button>
     <button type="button" class="fab-pill fab-pill--icon" id="petal-shower-btn" aria-label="Shower blessings and flower petals" title="Shower flower petals">
       <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -221,6 +225,7 @@
         <div class="calendar-actions reveal delay-2">
           <a id="gcal-link" class="btn-outline" href="#" target="_blank" rel="noopener">Add to Google Calendar</a>
           <button type="button" id="ics-btn" class="btn-outline">Download .ics Reminder</button>
+          <button type="button" class="btn-outline btn-save-card js-save-card-btn">Save Invite Card (PNG)</button>
         </div>
       </div>
     </section>
@@ -357,6 +362,9 @@
             <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
           </svg>
         </button>
+        <div style="margin-top:1.1rem;">
+          <button type="button" class="btn-outline js-save-card-btn">Save Invite Card (PNG)</button>
+        </div>
         <p class="royal-footer__credit" id="footer-credit">Crafted with love for a royal celebration</p>
       </div>
     </footer>

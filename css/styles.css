@@ -491,7 +491,24 @@ textarea {
   left: 1.15rem;
   z-index: 70;
   display: flex;
-  gap: 0.5rem;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  max-width: calc(100vw - 2.3rem);
+}
+
+.fab-pill.is-active-mode {
+  background: linear-gradient(135deg, var(--gold-antique), var(--gold-dark));
+  color: #fffaf0;
+  border-color: var(--gold-bright);
+}
+
+.btn-save-card {
+  border-color: var(--maroon);
+  color: var(--maroon-deep);
+}
+.btn-save-card:hover {
+  background: var(--maroon-deep);
+  color: #fff6e6;
 }
 
 .fab-pill {
