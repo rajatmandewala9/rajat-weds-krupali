@@ -342,11 +342,6 @@
         </label>
       </div>
 
-      <div class="field">
-        <label class="lbl" for="phone-input">WhatsApp Number <span style="font-weight:400;text-transform:none;letter-spacing:0;">(Optional — leave blank to pick in WhatsApp)</span></label>
-        <input id="phone-input" type="tel" placeholder="e.g. 919876543210 (with country code)" autocomplete="off" />
-      </div>
-
       <div class="preview-door" aria-live="polite">
         <div class="preview-door__lead">Opening Doorway Preview</div>
         <div class="preview-door__name" id="door-preview">Cordially Inviting: Your Dear Guest</div>
@@ -392,7 +387,6 @@
 
       const guestInput = document.getElementById("guest-input");
       const addFamily = document.getElementById("add-family");
-      const phoneInput = document.getElementById("phone-input");
       const doorPreview = document.getElementById("door-preview");
       const linkPreview = document.getElementById("link-preview");
       const msgPreview = document.getElementById("msg-preview");
@@ -439,11 +433,8 @@
         ].join("\n");
       }
 
-      function getWaUrl(phone, text) {
-        const cleanPhone = String(phone || "").replace(/\D/g, "");
-        return cleanPhone
-          ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(text)}`
-          : `https://wa.me/?text=${encodeURIComponent(text)}`;
+      function getWaUrl(text) {
+        return `https://wa.me/?text=${encodeURIComponent(text)}`;
       }
 
       function updatePreviews() {
@@ -464,10 +455,10 @@
         } catch (_e) { return []; }
       }
 
-      function saveHistoryItem(name, phone, url) {
+      function saveHistoryItem(name, url) {
         if (!name) return;
         const list = loadHistory().filter((x) => x.name !== name);
-        list.unshift({ name, phone: phone || "", url, time: new Date().toLocaleString() });
+        list.unshift({ name, url, time: new Date().toLocaleString() });
         try { localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 40))); } catch (_e) {}
         renderHistory();
       }
@@ -480,7 +471,7 @@
         }
         historyList.innerHTML = list.map((item) => {
           const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-          const wa = getWaUrl(item.phone, buildDefaultMessage(item.name, item.url));
+          const wa = getWaUrl(buildDefaultMessage(item.name, item.url));
           return `
             <li class="history-item">
               <div>
@@ -514,8 +505,8 @@
         }
         const url = getInviteUrl(name);
         const text = msgPreview.value.trim() || buildDefaultMessage(name, url);
-        saveHistoryItem(name, phoneInput.value.trim(), url);
-        window.open(getWaUrl(phoneInput.value.trim(), text), "_blank", "noopener");
+        saveHistoryItem(name, url);
+        window.open(getWaUrl(text), "_blank", "noopener");
       });
 
       document.getElementById("copy-link-btn").addEventListener("click", async () => {
