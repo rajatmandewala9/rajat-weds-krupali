@@ -600,9 +600,8 @@
 
       function getInviteUrl(name) {
         if (!name) return BASE_URL;
-        const u = new URL(BASE_URL);
-        u.searchParams.set("guest", name);
-        return u.toString();
+        const base = BASE_URL.split("?")[0];
+        return `${base}?guest=${encodeURIComponent(name)}`;
       }
 
       function buildDefaultMessage(name, url) {
