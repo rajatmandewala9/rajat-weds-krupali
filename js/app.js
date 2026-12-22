@@ -224,7 +224,7 @@
             <div class="jharokha-bell jharokha-bell--r">${SVG.brassBell}</div>
             <div class="jharokha-arch">
               <div class="jharokha-arch__inner">
-                <img src="${p.photo}" alt="${p.role}, ${p.fullName}" loading="lazy" />
+                <img src="${p.photo}" alt="${p.role}, ${p.fullName}" decoding="async" />
               </div>
             </div>
           </div>
@@ -255,7 +255,7 @@
                   <div class="family-arch">
                     <div class="family-arch__inner${m.photo ? " family-arch__inner--photo" : ""}">
                       ${m.photo
-                        ? `<img src="${m.photo}" alt="${m.role}, ${m.name}" loading="lazy" />`
+                        ? `<img src="${m.photo}" alt="${m.role}, ${m.name}" decoding="async" />`
                         : m.gender === "female" ? SVG.avatarFemale : SVG.avatarMale}
                     </div>
                   </div>
@@ -322,7 +322,7 @@
                 <span class="event-badge">${ev.badge}</span>
                 <h3 class="event-info__title">
                   <span>${ev.title}</span>
-                  <span>${SVG.icons[ev.icon] || ""}</span>
+                  <span class="event-info__title-icon">${SVG.icons[ev.icon] || ""}</span>
                 </h3>
                 <div class="event-info__rule"></div>
                 <ul class="event-meta-list">
@@ -599,6 +599,7 @@
     const btn = document.getElementById("open-invite-btn");
     if (!gate || !btn) return;
     btn.addEventListener("click", () => {
+      btn.blur();
       gate.classList.add("is-opening");
       Music.start();
       Particles.celebrate();
@@ -608,6 +609,7 @@
       }, 620);
       setTimeout(() => {
         gate.classList.add("is-opened");
+        gate.inert = true;
         gate.setAttribute("aria-hidden", "true");
       }, 1750);
     });
