@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shubh Vivah — Royal Wedding Invitation</title>
+  <meta name="description" content="You are cordially invited to celebrate the royal wedding celebration of Rajat & Krupali." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%237a121f' stroke='%23d4a948' stroke-width='2'/%3E%3Cpath d='M16 6c3 4.5 3.4 8.2 0 13-3.4-4.8-3-8.5 0-13Z' fill='%23f2d487'/%3E%3Cpath d='M16 19c4.5-1.2 7.5-4.2 8.5-8.5-4.2 1-7 3.5-8.5 8.5Z' fill='%23f2d487' opacity='.75'/%3E%3Cpath d='M16 19c-4.5-1.2-7.5-4.2-8.5-8.5 4.2 1 7 3.5 8.5 8.5Z' fill='%23f2d487' opacity='.75'/%3E%3C/svg%3E" />
+
+  <!-- Royal Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Noto+Serif+Devanagari:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="gate-locked">
+  <!-- Ambient Floating Blossoms & Golden Bokeh -->
+  <canvas id="blossoms-canvas" aria-hidden="true"></canvas>
+
+  <!-- Persistent Top Maroon Bar + Gold Scroll Progress -->
+  <div class="top-bar" role="banner">
+    <div class="top-bar__progress" id="scroll-progress"></div>
+    <span id="top-bar-text">SHUBH VIVAH · RAJAT &amp; KRUPALI</span>
+  </div>
+
+  <!-- ================================================================
+       OPENING GATEWAY — 3D Swinging Royal Haveli Double Doors
+       ================================================================ -->
+  <div class="gateway" id="gateway" role="dialog" aria-modal="true" aria-label="Wedding invitation entrance">
+    <div class="gate-panel gate-panel--left">
+      <img id="gate-img-left" class="gate-panel__art" src="assets/gateway-desktop.jpg" alt="" />
+    </div>
+    <div class="gate-panel gate-panel--right">
+      <img id="gate-img-right" class="gate-panel__art" src="assets/gateway-desktop.jpg" alt="" />
+    </div>
+    <div class="gate-seam" aria-hidden="true"></div>
+    <div class="gate-light" aria-hidden="true"></div>
+
+    <div class="gate-overlay">
+      <p class="gate-overlay__kicker" id="gate-kicker">THE WEDDING OF</p>
+      <h1 class="gate-overlay__names" id="gate-names">Rajat &amp; Krupali</h1>
+      <button type="button" class="btn-open-invite" id="open-invite-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 20V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v15"/>
+          <path d="M2 20h20"/>
+          <path d="M12 3v17"/>
+          <circle cx="9.5" cy="12" r="0.8" fill="currentColor"/>
+          <circle cx="14.5" cy="12" r="0.8" fill="currentColor"/>
+        </svg>
+        <span>Open Invitation</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Floating Music & Share Controls -->
+  <div class="floating-controls">
+    <button type="button" class="fab-pill" id="music-btn" aria-label="Toggle background music">
+      <span class="music-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span id="music-label">Music</span>
+    </button>
+    <button type="button" class="fab-pill fab-pill--icon" id="share-btn" aria-label="Share invitation">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+        <line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- ================================================================
+       SECTION 1 — HERO (Lakeside Palace / Temple Mandap)
+       ================================================================ -->
+  <header class="hero" id="top">
+    <img id="hero-img" class="hero__img" src="assets/hero-palace.jpg" alt="Royal bride and groom at a golden-hour lakeside palace mandap" />
+    <div class="hero__scrim" aria-hidden="true"></div>
+
+    <div class="hero__sky-stack">
+      <div class="hero__crest hero-stagger js-lotus" aria-hidden="true"></div>
+      <p class="hero__invocation hero-stagger hero-stagger--2" id="hero-invocation">॥ श्री गणेशाय नमः ॥</p>
+      <div class="hero__names-row hero-stagger hero-stagger--3">
+        <span class="hero__name" id="hero-groom">Rajat</span>
+        <span class="hero__amp-wrap"><span class="hero__amp">&amp;</span></span>
+        <span class="hero__name" id="hero-bride">Krupali</span>
+      </div>
+      <div class="hero__divider hero-stagger hero-stagger--4 js-diamond-divider"></div>
+    </div>
+
+    <div class="hero__bottom hero-stagger hero-stagger--5">
+      <a href="#date-plaque" class="scroll-now-pill">
+        <span>Scroll Now</span>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="hero__bottom-fade" aria-hidden="true"></div>
+  </header>
+
+  <!-- ================================================================
+       MAIN SCROLLABLE HANDMADE-PAPER PARCHMENT CANVAS
+       ================================================================ -->
+  <main class="parchment-canvas">
+
+    <!-- Date & Venue Scalloped Banner Plaque -->
+    <section class="section plaque-section" id="date-plaque">
+      <div class="container">
+        <div class="js-diamond-divider reveal"></div>
+        <div class="date-plaque-wrap reveal delay-1">
+          <div class="side-flora side-flora--left js-side-flora" aria-hidden="true"></div>
+          <div class="side-flora side-flora--right js-side-flora" aria-hidden="true"></div>
+          <div class="date-plaque">
+            <div class="date-plaque__crest date-plaque__crest--top js-lotus" aria-hidden="true"></div>
+            <p class="date-plaque__date" id="plaque-date">TUESDAY, 2 FEBRUARY 2027</p>
+            <h2 class="date-plaque__venue" id="plaque-venue">SHREE SWAMINARAYAN GURUKUL HALL</h2>
+            <div class="date-plaque__crest date-plaque__crest--bottom js-lotus" aria-hidden="true"></div>
+          </div>
+        </div>
+        <a href="#countdown" class="plaque-chevron" aria-label="Scroll to countdown">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- Section 2 — Counting the Moments (4 Temple-Arch Countdown Cards) -->
+    <section class="section countdown-section" id="countdown">
+      <div class="container">
+        <div class="countdown-banner reveal">
+          <span>Counting the Moments</span>
+        </div>
+
+        <div class="countdown-grid reveal delay-1" aria-live="polite">
+          <div class="countdown-arch">
+            <div class="countdown-arch__num" id="cd-days">00</div>
+            <div class="countdown-arch__rule"></div>
+            <div class="countdown-arch__label">Days</div>
+          </div>
+          <div class="countdown-arch">
+            <div class="countdown-arch__num" id="cd-hours">00</div>
+            <div class="countdown-arch__rule"></div>
+            <div class="countdown-arch__label">Hours</div>
+          </div>
+          <div class="countdown-arch">
+            <div class="countdown-arch__num" id="cd-mins">00</div>
+            <div class="countdown-arch__rule"></div>
+            <div class="countdown-arch__label">Minutes</div>
+          </div>
+          <div class="countdown-arch">
+            <div class="countdown-arch__num" id="cd-secs">00</div>
+            <div class="countdown-arch__rule"></div>
+            <div class="countdown-arch__label">Seconds</div>
+          </div>
+        </div>
+
+        <div class="calendar-actions reveal delay-2">
+          <a id="gcal-link" class="btn-outline" href="#" target="_blank" rel="noopener">Add to Google Calendar</a>
+          <button type="button" id="ics-btn" class="btn-outline">Download .ics Reminder</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3 — Save the Date (Interactive Scratch Card) -->
+    <section class="section" id="save-the-date">
+      <div class="container">
+        <div class="stationery-card scratch-card reveal">
+          <span class="corner-filigree corner-filigree--tl" aria-hidden="true"></span>
+          <span class="corner-filigree corner-filigree--tr" aria-hidden="true"></span>
+          <span class="corner-filigree corner-filigree--bl" aria-hidden="true"></span>
+          <span class="corner-filigree corner-filigree--br" aria-hidden="true"></span>
+
+          <h2 class="scratch-card__title" id="scratch-title">Save the Date</h2>
+          <p class="scratch-card__sub" id="scratch-sub">A royal celebration awaits</p>
+
+          <div class="scratch-stage">
+            <div class="scratch-reveal-content">
+              <p class="scratch-reveal-content__head" id="scratch-headline">We're Getting Married!</p>
+              <p class="scratch-reveal-content__date" id="scratch-date">2 February 2027</p>
+              <p class="scratch-reveal-content__time" id="scratch-time">Muhurat: 2:00 PM to 4:00 PM</p>
+              <p class="scratch-reveal-content__note" id="scratch-note">Save the date and join us in celebration</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4 — Meet the Couple -->
+    <section class="section" id="couple">
+      <div class="container">
+        <div class="sec-head reveal">
+          <p class="sec-head__script" id="couple-lead">With the blessings of our elders</p>
+          <h2 class="sec-head__title js-split-title" id="couple-title">Meet the Couple</h2>
+          <div class="js-diamond-divider"></div>
+        </div>
+        <div class="couple-row" id="couple-row"></div>
+      </div>
+    </section>
+
+    <!-- Section 5 — Our Family -->
+    <section class="section" id="family">
+      <div class="container">
+        <div class="sec-head reveal">
+          <p class="sec-head__script" id="family-lead">With love and blessings</p>
+          <h2 class="sec-head__title js-split-title" id="family-title">Our Family</h2>
+          <div class="js-diamond-divider"></div>
+        </div>
+        <div id="family-container"></div>
+      </div>
+    </section>
+
+    <!-- Section 7 — Wedding Events & Festivities (Alternating Timeline) -->
+    <section class="section" id="events">
+      <div class="container">
+        <div class="sec-head reveal">
+          <p class="sec-head__script" id="events-lead">Sacred Rituals &amp; Celebrations</p>
+          <h2 class="sec-head__title js-split-title" id="events-title">Wedding Events &amp; Festivities</h2>
+          <div class="js-diamond-divider"></div>
+        </div>
+        <div class="events-timeline" id="events-timeline"></div>
+      </div>
+    </section>
+
+    <!-- Section 8 — The Venue -->
+    <section class="section" id="venue">
+      <div class="container">
+        <div class="sec-head reveal">
+          <p class="sec-head__script" id="venue-lead">Where hearts unite</p>
+          <h2 class="sec-head__title js-split-title" id="venue-title">The Venue</h2>
+          <div class="js-diamond-divider"></div>
+        </div>
+
+        <div class="stationery-card venue-card reveal">
+          <span class="corner-filigree corner-filigree--tl" aria-hidden="true"></span>
+          <span class="corner-filigree corner-filigree--tr" aria-hidden="true"></span>
+          <span class="corner-filigree corner-filigree--bl" aria-hidden="true"></span>
+          <span class="corner-filigree corner-filigree--br" aria-hidden="true"></span>
+          <div class="venue-watermark" aria-hidden="true"></div>
+
+          <div class="venue-info">
+            <p class="venue-info__lead" id="venue-join-lead">Join us at</p>
+            <h3 class="venue-info__name" id="venue-name">SHREE SWAMINARAYAN GURUKUL HALL</h3>
+            <div class="js-diamond-divider" style="margin-left:0;max-width:220px;"></div>
+
+            <div class="venue-meta">
+              <div class="venue-meta__row">
+                <div class="venue-meta__icon" id="icon-venue-pin" aria-hidden="true"></div>
+                <div>
+                  <p class="venue-meta__label">Address</p>
+                  <p class="venue-meta__val" id="venue-address">Opp: HDFC Bank, Sarigam Road, Bhilad West</p>
+                </div>
+              </div>
+              <div class="venue-meta__row">
+                <div class="venue-meta__icon" id="icon-venue-cal" aria-hidden="true"></div>
+                <div>
+                  <p class="venue-meta__label">Date</p>
+                  <p class="venue-meta__val" id="venue-date">Tuesday, 2 February 2027</p>
+                </div>
+              </div>
+              <div class="venue-meta__row">
+                <div class="venue-meta__icon" id="icon-venue-clock" aria-hidden="true"></div>
+                <div>
+                  <p class="venue-meta__label">Time</p>
+                  <p class="venue-meta__val" id="venue-time">Muhurat: 2:00 PM to 4:00 PM</p>
+                </div>
+              </div>
+            </div>
+
+            <a id="venue-directions" class="btn-royal" href="#" target="_blank" rel="noopener">Get Directions ›</a>
+          </div>
+
+          <div class="venue-map-col">
+            <div class="venue-map-frame">
+              <div class="map-lotus-pin map-lotus-pin--top js-lotus" aria-hidden="true"></div>
+              <iframe id="venue-map" title="Map of Wedding Venue" referrerpolicy="no-referrer-when-downgrade"></iframe>
+              <div class="map-lotus-pin map-lotus-pin--bottom js-lotus" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="royal-footer">
+      <div class="container">
+        <p class="royal-footer__blessing" id="footer-blessing">We await your gracious presence</p>
+        <h2 class="royal-footer__names" id="footer-names">Rajat &amp; Krupali</h2>
+        <div class="js-diamond-divider"></div>
+        <p class="royal-footer__date" id="footer-date">TUESDAY, 2 FEBRUARY 2027</p>
+        <button type="button" class="hashtag-copy" id="copy-hashtag-btn" aria-label="Copy wedding hashtag">
+          <span id="footer-hashtag">#RajatWedsKrupali</span>
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+        </button>
+        <p class="royal-footer__credit" id="footer-credit">Crafted with love for a royal celebration</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Toast Feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/wedding-config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
