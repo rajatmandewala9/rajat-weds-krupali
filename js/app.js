@@ -758,6 +758,12 @@
     }
   }
 
+  const GU_DIGITS = "૦૧૨૩૪૫૬૭૮૯";
+  const formatDigits = (str) =>
+    currentLang === "gu" ? String(str).replace(/\d/g, (d) => GU_DIGITS[Number(d)]) : String(str);
+
+  let updateCountdownNow = null;
+
   /* ------------------------------------------------------------------
      Live Countdown Timer
      ------------------------------------------------------------------ */
@@ -769,7 +775,7 @@
       m: document.getElementById("cd-mins"),
       s: document.getElementById("cd-secs")
     };
-    const pad = (n) => String(Math.max(0, n)).padStart(2, "0");
+    const pad = (n) => formatDigits(String(Math.max(0, n)).padStart(2, "0"));
     const tick = () => {
       const diff = Math.max(0, target - Date.now());
       els.d.textContent = pad(Math.floor(diff / 86400000));
@@ -777,6 +783,7 @@
       els.m.textContent = pad(Math.floor((diff % 3600000) / 60000));
       els.s.textContent = pad(Math.floor((diff % 60000) / 1000));
     };
+    updateCountdownNow = tick;
     tick();
     setInterval(tick, 1000);
   }
@@ -884,6 +891,7 @@
         currentLang = next;
         try { localStorage.setItem("shubh_vivah_lang", currentLang); } catch (_e) {}
         hydrate();
+        if (updateCountdownNow) updateCountdownNow();
         showToast(currentLang === "gu" ? "ગુજરાતી ભાષા પસંદ કરી" : "Switched to English");
       });
     });
