@@ -63,42 +63,6 @@ html {
   overflow-x: hidden;
 }
 
-/* Crisp Gujarati royal serif typography when toggled to ગુ */
-html[lang="gu"] {
-  --font-display: "Noto Serif Gujarati", "Noto Serif Devanagari", serif;
-  --font-serif: "Noto Serif Gujarati", "Noto Serif Devanagari", serif;
-  --font-script: "Noto Serif Gujarati", "Noto Serif Devanagari", serif;
-}
-
-html[lang="gu"] .sec-head__title,
-html[lang="gu"] .gate-overlay__kicker,
-html[lang="gu"] .btn-open-invite,
-html[lang="gu"] .date-plaque__date,
-html[lang="gu"] .date-plaque__venue,
-html[lang="gu"] .couple-card__name,
-html[lang="gu"] .countdown-arch__label,
-html[lang="gu"] .wooden-plaque__title,
-html[lang="gu"] .wooden-plaque__sub,
-html[lang="gu"] .royal-footer__names,
-html[lang="gu"] .royal-footer__date {
-  letter-spacing: 0.03em;
-  font-variant-caps: normal;
-  text-transform: none;
-}
-
-html[lang="gu"] .wooden-plaque__title {
-  line-height: 1.4;
-}
-html[lang="gu"] .wooden-plaque__sub {
-  margin-top: 0.35rem;
-}
-
-html[lang="gu"] .gate-overlay__names,
-html[lang="gu"] .hero__name {
-  font-size: clamp(2.35rem, 5.2vw, 3.85rem);
-  font-weight: 700;
-}
-
 body {
   min-height: 100vh;
   background: var(--parchment);
@@ -166,53 +130,6 @@ textarea {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 68vw;
-}
-
-/* One-Tap EN | ગુ Language Toggle */
-.lang-toggle {
-  position: absolute;
-  right: 0.65rem;
-  top: 50%;
-  transform: translateY(-50%);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.18rem;
-  padding: 2px 7px;
-  border-radius: 999px;
-  border: 1px solid rgba(242, 212, 135, 0.55);
-  background: rgba(54, 10, 16, 0.55);
-  font-family: var(--font-sans);
-  font-size: 0.66rem;
-  letter-spacing: 0.04em;
-}
-
-.lang-toggle__btn {
-  border: 0;
-  background: transparent;
-  color: rgba(255, 240, 212, 0.75);
-  font-weight: 600;
-  font-size: 0.68rem;
-  line-height: 1.35;
-  cursor: pointer;
-  padding: 2px 7px 4px;
-  border-radius: 999px;
-  transition: background 0.2s ease, color 0.2s ease;
-}
-
-.lang-toggle__btn.is-active {
-  background: var(--gold);
-  color: var(--maroon-deep);
-}
-
-.lang-toggle__sep {
-  color: rgba(242, 212, 135, 0.45);
-  font-size: 0.62rem;
-}
-
-@media (max-width: 520px) {
-  .top-bar { justify-content: flex-start; padding-left: 0.75rem; font-size: 0.58rem; letter-spacing: 0.14em; }
-  .top-bar__title { max-width: 62vw; }
 }
 
 .top-bar__progress {
