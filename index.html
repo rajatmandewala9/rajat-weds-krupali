@@ -3,16 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shubh Vivah — Royal Wedding Invitation</title>
-  <meta name="description" content="You are cordially invited to celebrate the royal wedding celebration of Rajat & Krupali." />
+  <title>Shubh Vivah — Rajat &amp; Krupali</title>
+  <meta name="description" content="You are cordially invited to celebrate the royal wedding of Rajat & Krupali on Tuesday, 2 February 2027 at Shree Swaminarayan Gurukul Hall, Bhilad West." />
   <meta name="robots" content="noindex, nofollow" />
+
+  <!-- Rich WhatsApp / Social Share Preview Card -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rajat-mandewala.pages.dev/" />
+  <meta property="og:title" content="Shubh Vivah — Rajat &amp; Krupali" />
+  <meta property="og:description" content="Join us to celebrate the wedding of Rajat & Krupali on Tuesday, 2 February 2027 • Shree Swaminarayan Gurukul Hall, Bhilad West." />
+  <meta property="og:image" content="https://rajat-mandewala.pages.dev/assets/og-preview.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Shubh Vivah — Rajat &amp; Krupali" />
+  <meta name="twitter:description" content="Join us on Tuesday, 2 February 2027 • Shree Swaminarayan Gurukul Hall, Bhilad West." />
+  <meta name="twitter:image" content="https://rajat-mandewala.pages.dev/assets/og-preview.jpg" />
+
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%237a121f' stroke='%23d4a948' stroke-width='2'/%3E%3Cpath d='M16 6c3 4.5 3.4 8.2 0 13-3.4-4.8-3-8.5 0-13Z' fill='%23f2d487'/%3E%3Cpath d='M16 19c4.5-1.2 7.5-4.2 8.5-8.5-4.2 1-7 3.5-8.5 8.5Z' fill='%23f2d487' opacity='.75'/%3E%3Cpath d='M16 19c-4.5-1.2-7.5-4.2-8.5-8.5 4.2 1 7 3.5 8.5 8.5Z' fill='%23f2d487' opacity='.75'/%3E%3C/svg%3E" />
 
-  <!-- Royal Google Fonts -->
+  <!-- Royal Google Fonts (incl. Gujarati Serif) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Noto+Serif+Devanagari:wght@500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Noto+Serif+Devanagari:wght@500;600;700&family=Noto+Serif+Gujarati:wght@500;600;700&display=swap"
     rel="stylesheet"
   />
 
@@ -22,10 +37,15 @@
   <!-- Ambient Floating Blossoms & Golden Bokeh -->
   <canvas id="blossoms-canvas" aria-hidden="true"></canvas>
 
-  <!-- Persistent Top Maroon Bar + Gold Scroll Progress -->
+  <!-- Persistent Top Maroon Bar + Gold Scroll Progress + Language Toggle -->
   <div class="top-bar" role="banner">
     <div class="top-bar__progress" id="scroll-progress"></div>
-    <span id="top-bar-text">SHUBH VIVAH · RAJAT &amp; KRUPALI</span>
+    <span class="top-bar__title" id="top-bar-text">SHUBH VIVAH · RAJAT &amp; KRUPALI</span>
+    <div class="lang-toggle" role="group" aria-label="Language switch">
+      <button type="button" class="lang-toggle__btn is-active" data-lang="en">EN</button>
+      <span class="lang-toggle__sep" aria-hidden="true">|</span>
+      <button type="button" class="lang-toggle__btn" data-lang="gu">ગુ</button>
+    </div>
   </div>
 
   <!-- ================================================================
@@ -44,6 +64,39 @@
     <div class="gate-overlay">
       <p class="gate-overlay__kicker" id="gate-kicker">THE WEDDING OF</p>
       <h1 class="gate-overlay__names" id="gate-names">Rajat &amp; Krupali</h1>
+
+      <!-- Interactive Embossed R & K Royal Wax Seal -->
+      <button type="button" class="wax-seal-btn" id="wax-seal-btn" aria-label="Break wax seal to open invitation">
+        <svg viewBox="0 0 112 112" class="wax-seal-svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="waxGrad" cx="38%" cy="32%" r="68%">
+              <stop offset="0%" stop-color="#B92A37"/>
+              <stop offset="52%" stop-color="#7D141E"/>
+              <stop offset="100%" stop-color="#4A0910"/>
+            </radialGradient>
+            <linearGradient id="foilGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFF2BD"/>
+              <stop offset="48%" stop-color="#D4A948"/>
+              <stop offset="100%" stop-color="#94681A"/>
+            </linearGradient>
+          </defs>
+          <!-- Organic scalloped wax edge -->
+          <path d="M56 4 C65 4,70 11,79 11 C88 12,92 22,98 29 C105 37,104 47,107 56 C104 66,105 76,98 84 C91 92,86 99,77 101 C68 103,64 108,56 108 C47 108,42 102,34 101 C25 99,20 91,14 84 C7 76,8 65,5 56 C8 46,7 36,14 28 C20 20,25 13,34 11 C43 10,48 4,56 4Z" fill="url(#waxGrad)" stroke="url(#foilGrad)" stroke-width="2.2"/>
+          <!-- Inner embossed rim -->
+          <circle cx="56" cy="56" r="39" fill="none" stroke="url(#foilGrad)" stroke-width="2" opacity="0.9"/>
+          <circle cx="56" cy="56" r="34" fill="none" stroke="url(#foilGrad)" stroke-width="0.9" stroke-dasharray="2.5 3" opacity="0.72"/>
+          <!-- Crack lines flash (hidden until click) -->
+          <g class="wax-cracks" stroke="#FFF0B8" stroke-width="2" stroke-linecap="round" opacity="0">
+            <path d="M56 14 L52 38 L59 56 L51 74 L58 98"/>
+            <path d="M52 38 L31 44"/>
+            <path d="M59 56 L82 61"/>
+          </g>
+          <!-- Embossed R & K Monogram -->
+          <text x="56" y="61" text-anchor="middle" fill="url(#foilGrad)" font-family="Cinzel, Georgia, serif" font-size="22" font-weight="700" letter-spacing="1.5">R&amp;K</text>
+          <text x="56" y="75" text-anchor="middle" fill="#F2D487" font-family="Cormorant Garamond, Georgia, serif" font-size="8" font-weight="600" letter-spacing="2.2" opacity="0.88">02 · 02 · 27</text>
+        </svg>
+      </button>
+
       <button type="button" class="btn-open-invite" id="open-invite-btn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M5 20V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v15"/>
@@ -52,16 +105,24 @@
           <circle cx="9.5" cy="12" r="0.8" fill="currentColor"/>
           <circle cx="14.5" cy="12" r="0.8" fill="currentColor"/>
         </svg>
-        <span>Open Invitation</span>
+        <span id="open-invite-label">Open Invitation</span>
       </button>
     </div>
   </div>
 
-  <!-- Floating Music & Share Controls -->
+  <!-- Floating Music, Petal Shower & Share Controls -->
   <div class="floating-controls">
     <button type="button" class="fab-pill" id="music-btn" aria-label="Toggle background music">
       <span class="music-bars" aria-hidden="true"><span></span><span></span><span></span></span>
       <span id="music-label">Music</span>
+    </button>
+    <button type="button" class="fab-pill fab-pill--icon" id="petal-shower-btn" aria-label="Shower blessings and flower petals" title="Shower flower petals">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3c2.4 3.8 2.8 7.2 0 11.4C9.2 10.2 9.6 6.8 12 3Z" fill="currentColor" fill-opacity="0.25"/>
+        <path d="M12 14.4c4-1.2 6.8-3.8 7.8-7.8-3.8 1-6.5 3.3-7.8 7.8Z" fill="currentColor" fill-opacity="0.2"/>
+        <path d="M12 14.4c-4-1.2-6.8-3.8-7.8-7.8 3.8 1 6.5 3.3 7.8 7.8Z" fill="currentColor" fill-opacity="0.2"/>
+        <path d="M5 18.5c2.6.3 4.8-.4 7-1.6 2.2 1.2 4.4 1.9 7 1.6"/>
+      </svg>
     </button>
     <button type="button" class="fab-pill fab-pill--icon" id="share-btn" aria-label="Share invitation">
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -91,7 +152,7 @@
 
     <div class="hero__bottom hero-stagger hero-stagger--5">
       <a href="#date-plaque" class="scroll-now-pill">
-        <span>Scroll Now</span>
+        <span id="scroll-now-label">Scroll Now</span>
         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polyline points="6 9 12 15 18 9"/>
         </svg>
@@ -132,29 +193,29 @@
     <section class="section countdown-section" id="countdown">
       <div class="container">
         <div class="countdown-banner reveal">
-          <span>Counting the Moments</span>
+          <span id="countdown-banner-text">Counting the Moments</span>
         </div>
 
         <div class="countdown-grid reveal delay-1" aria-live="polite">
           <div class="countdown-arch">
             <div class="countdown-arch__num" id="cd-days">00</div>
             <div class="countdown-arch__rule"></div>
-            <div class="countdown-arch__label">Days</div>
+            <div class="countdown-arch__label" id="cd-label-days">Days</div>
           </div>
           <div class="countdown-arch">
             <div class="countdown-arch__num" id="cd-hours">00</div>
             <div class="countdown-arch__rule"></div>
-            <div class="countdown-arch__label">Hours</div>
+            <div class="countdown-arch__label" id="cd-label-hours">Hours</div>
           </div>
           <div class="countdown-arch">
             <div class="countdown-arch__num" id="cd-mins">00</div>
             <div class="countdown-arch__rule"></div>
-            <div class="countdown-arch__label">Minutes</div>
+            <div class="countdown-arch__label" id="cd-label-mins">Minutes</div>
           </div>
           <div class="countdown-arch">
             <div class="countdown-arch__num" id="cd-secs">00</div>
             <div class="countdown-arch__rule"></div>
-            <div class="countdown-arch__label">Seconds</div>
+            <div class="countdown-arch__label" id="cd-label-secs">Seconds</div>
           </div>
         </div>
 
@@ -250,21 +311,21 @@
               <div class="venue-meta__row">
                 <div class="venue-meta__icon" id="icon-venue-pin" aria-hidden="true"></div>
                 <div>
-                  <p class="venue-meta__label">Address</p>
+                  <p class="venue-meta__label" id="venue-label-address">Address</p>
                   <p class="venue-meta__val" id="venue-address">Opp: HDFC Bank, Sarigam Road, Bhilad West</p>
                 </div>
               </div>
               <div class="venue-meta__row">
                 <div class="venue-meta__icon" id="icon-venue-cal" aria-hidden="true"></div>
                 <div>
-                  <p class="venue-meta__label">Date</p>
+                  <p class="venue-meta__label" id="venue-label-date">Date</p>
                   <p class="venue-meta__val" id="venue-date">Tuesday, 2 February 2027</p>
                 </div>
               </div>
               <div class="venue-meta__row">
                 <div class="venue-meta__icon" id="icon-venue-clock" aria-hidden="true"></div>
                 <div>
-                  <p class="venue-meta__label">Time</p>
+                  <p class="venue-meta__label" id="venue-label-time">Time</p>
                   <p class="venue-meta__val" id="venue-time">Muhurat: 2:00 PM to 4:00 PM</p>
                 </div>
               </div>

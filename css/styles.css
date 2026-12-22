@@ -63,6 +63,35 @@ html {
   overflow-x: hidden;
 }
 
+/* Crisp Gujarati royal serif typography when toggled to ગુ */
+html[lang="gu"] {
+  --font-display: "Noto Serif Gujarati", "Noto Serif Devanagari", serif;
+  --font-serif: "Noto Serif Gujarati", "Noto Serif Devanagari", serif;
+  --font-script: "Noto Serif Gujarati", "Noto Serif Devanagari", serif;
+}
+
+html[lang="gu"] .sec-head__title,
+html[lang="gu"] .gate-overlay__kicker,
+html[lang="gu"] .btn-open-invite,
+html[lang="gu"] .date-plaque__date,
+html[lang="gu"] .date-plaque__venue,
+html[lang="gu"] .couple-card__name,
+html[lang="gu"] .countdown-arch__label,
+html[lang="gu"] .wooden-plaque__title,
+html[lang="gu"] .wooden-plaque__sub,
+html[lang="gu"] .royal-footer__names,
+html[lang="gu"] .royal-footer__date {
+  letter-spacing: 0.03em;
+  font-variant-caps: normal;
+  text-transform: none;
+}
+
+html[lang="gu"] .gate-overlay__names,
+html[lang="gu"] .hero__name {
+  font-size: clamp(2.35rem, 5.2vw, 3.85rem);
+  font-weight: 700;
+}
+
 body {
   min-height: 100vh;
   background: var(--parchment);
@@ -109,7 +138,8 @@ textarea {
   top: 0;
   left: 0;
   right: 0;
-  height: 30px;
+  height: 34px;
+  padding: 0 0.75rem;
   z-index: 80;
   display: flex;
   align-items: center;
@@ -123,6 +153,58 @@ textarea {
   text-transform: uppercase;
   box-shadow: 0 2px 10px rgba(45, 10, 16, 0.28);
   transition: opacity 0.45s ease;
+}
+
+.top-bar__title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 68vw;
+}
+
+/* One-Tap EN | ગુ Language Toggle */
+.lang-toggle {
+  position: absolute;
+  right: 0.65rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.18rem;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(242, 212, 135, 0.55);
+  background: rgba(54, 10, 16, 0.55);
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+}
+
+.lang-toggle__btn {
+  border: 0;
+  background: transparent;
+  color: rgba(255, 240, 212, 0.7);
+  font-weight: 600;
+  font-size: 0.66rem;
+  cursor: pointer;
+  padding: 2px 5px;
+  border-radius: 999px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.lang-toggle__btn.is-active {
+  background: var(--gold);
+  color: var(--maroon-deep);
+}
+
+.lang-toggle__sep {
+  color: rgba(242, 212, 135, 0.45);
+  font-size: 0.62rem;
+}
+
+@media (max-width: 520px) {
+  .top-bar { justify-content: flex-start; padding-left: 0.75rem; font-size: 0.58rem; letter-spacing: 0.14em; }
+  .top-bar__title { max-width: 62vw; }
 }
 
 .top-bar__progress {
@@ -324,7 +406,48 @@ textarea {
   margin: 0.1rem 0 0.75rem;
 }
 
+/* Interactive Embossed R & K Royal Wax Seal */
+.wax-seal-btn {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  margin: 0.15rem 0 0.75rem;
+  cursor: pointer;
+  position: relative;
+  border-radius: 50%;
+  filter: drop-shadow(0 12px 22px rgba(24, 4, 6, 0.62));
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease;
+}
+
+.wax-seal-svg {
+  width: clamp(86px, 13vw, 104px);
+  height: clamp(86px, 13vw, 104px);
+  display: block;
+}
+
+.wax-seal-btn:hover {
+  transform: scale(1.08) rotate(-3deg);
+  filter: drop-shadow(0 16px 28px rgba(24, 4, 6, 0.68)) drop-shadow(0 0 18px rgba(242, 212, 135, 0.45));
+}
+
+.wax-seal-btn.is-cracking {
+  animation: waxBreak 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.wax-seal-btn.is-cracking .wax-cracks {
+  opacity: 1;
+  transition: opacity 0.12s ease;
+}
+
+@keyframes waxBreak {
+  0% { transform: scale(1); opacity: 1; }
+  38% { transform: scale(1.16) rotate(3deg); opacity: 1; }
+  100% { transform: scale(1.42) rotate(-6deg); opacity: 0; }
+}
+
 .btn-open-invite {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   gap: 0.7rem;
@@ -345,6 +468,36 @@ textarea {
     0 0 0 4px rgba(212, 169, 72, 0.14);
   transition: transform 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
   animation: gatePulse 2.8s ease-in-out infinite;
+}
+
+/* Live Gold-Foil Diagonal Shimmer Sweep */
+.btn-open-invite::after,
+.date-plaque::after,
+.countdown-banner::after,
+.jharokha-arch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 24%,
+    rgba(255, 238, 185, 0.28) 46%,
+    rgba(255, 248, 224, 0.42) 50%,
+    rgba(255, 238, 185, 0.22) 54%,
+    transparent 76%
+  );
+  transform: translateX(-140%);
+  pointer-events: none;
+  animation: foilShimmer 5.6s ease-in-out infinite;
+}
+
+.date-plaque::after { animation-delay: 1.2s; border-radius: inherit; }
+.countdown-banner::after { animation-delay: 2.6s; border-radius: inherit; }
+.jharokha-arch::after { animation-delay: 3.4s; border-radius: inherit; opacity: 0.55; }
+
+@keyframes foilShimmer {
+  0%, 62% { transform: translateX(-140%); }
+  92%, 100% { transform: translateX(140%); }
 }
 
 .btn-open-invite svg {
@@ -456,12 +609,18 @@ textarea {
   height: 100%;
   object-fit: cover;
   object-position: center 40%;
-  transform: scale(1.06);
+  transform: scale(1.06) translate3d(0, var(--parallax-hero, 0px), 0);
+  will-change: transform;
   transition: transform 2.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 body.gate-opened .hero__img {
-  transform: scale(1);
+  transform: scale(1.04) translate3d(0, var(--parallax-hero, 0px), 0);
+  transition: transform 0.12s linear;
+}
+
+.hero__sky-stack {
+  will-change: transform;
 }
 
 .hero__scrim {
@@ -780,6 +939,7 @@ body.gate-opened .hero-stagger--5 { transition-delay: 0.74s; }
 
 .date-plaque {
   position: relative;
+  overflow: hidden;
   padding: 1.7rem 2.2rem;
   border-radius: 18px;
   background: linear-gradient(180deg, #fffcf4 0%, #f5e6c8 100%);
@@ -846,6 +1006,8 @@ body.gate-opened .hero-stagger--5 { transition-delay: 0.74s; }
 }
 
 .countdown-banner {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1149,6 +1311,7 @@ body.gate-opened .hero-stagger--5 { transition-delay: 0.74s; }
 
 .jharokha-arch {
   position: relative;
+  overflow: hidden;
   width: 100%;
   aspect-ratio: 3 / 4;
   padding: 10px;

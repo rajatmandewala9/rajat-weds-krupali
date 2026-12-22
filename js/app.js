@@ -180,43 +180,71 @@
   };
 
   /* ------------------------------------------------------------------
-     Hydrate All 13 Sections from WEDDING_CONFIG
+     Language State (EN | GU) & Full Hydration
      ------------------------------------------------------------------ */
+  let currentLang = "en";
+  try {
+    const saved = localStorage.getItem("shubh_vivah_lang");
+    if (saved === "gu" || saved === "en") currentLang = saved;
+  } catch (_e) {}
+
+  function getTextPack() {
+    const gu = (window.WEDDING_I18N && window.WEDDING_I18N.gu) || null;
+    return currentLang === "gu" && gu ? gu : null;
+  }
+
   function hydrate() {
-    document.title = `${cfg.brandTitle} — ${cfg.couple.displayTitle}`;
-    setText("top-bar-text", cfg.previewBanner);
-    setText("music-label", cfg.music.label || "Music");
+    const tr = getTextPack();
+    document.documentElement.lang = currentLang;
+    document.querySelectorAll(".lang-toggle__btn").forEach((b) => {
+      b.classList.toggle("is-active", b.dataset.lang === currentLang);
+    });
+
+    document.title = `${tr ? tr.previewBanner : `${cfg.brandTitle} — ${cfg.couple.displayTitle}`}`;
+    setText("top-bar-text", tr ? tr.previewBanner : cfg.previewBanner);
+    setText("music-label", tr ? tr.musicLabel : (cfg.music.label || "Music"));
 
     // Gateway
     setSrc("gate-img-left", cfg.couple.gatewayImage);
     setSrc("gate-img-right", cfg.couple.gatewayImage);
-    setText("gate-kicker", cfg.couple.tagline);
-    setText("gate-names", cfg.couple.displayTitle);
+    setText("gate-kicker", tr ? tr.tagline : cfg.couple.tagline);
+    setText("gate-names", tr ? tr.displayTitle : cfg.couple.displayTitle);
+    setText("open-invite-label", tr ? tr.openInvite : "Open Invitation");
 
     // Hero
     setSrc("hero-img", cfg.couple.heroImage);
-    setText("hero-invocation", cfg.invocation);
-    setText("hero-groom", cfg.couple.groomFirst);
-    setText("hero-bride", cfg.couple.brideFirst);
+    setText("hero-invocation", tr ? tr.invocation : cfg.invocation);
+    setText("hero-groom", tr ? tr.groomFirst : cfg.couple.groomFirst);
+    setText("hero-bride", tr ? tr.brideFirst : cfg.couple.brideFirst);
+    setText("scroll-now-label", tr ? tr.scrollNow : "Scroll Now");
 
     // Date plaque
-    setText("plaque-date", cfg.weddingDate.bannerDate);
-    setText("plaque-venue", cfg.weddingDate.bannerVenue);
+    setText("plaque-date", tr ? tr.bannerDate : cfg.weddingDate.bannerDate);
+    setText("plaque-venue", tr ? tr.bannerVenue : cfg.weddingDate.bannerVenue);
+
+    // Countdown labels
+    setText("countdown-banner-text", tr ? tr.countdownHeading : "Counting the Moments");
+    setText("cd-label-days", tr ? tr.cdDays : "Days");
+    setText("cd-label-hours", tr ? tr.cdHours : "Hours");
+    setText("cd-label-mins", tr ? tr.cdMins : "Minutes");
+    setText("cd-label-secs", tr ? tr.cdSecs : "Seconds");
+    setText("gcal-link", tr ? tr.gcalLabel : "Add to Google Calendar");
+    setText("ics-btn", tr ? tr.icsLabel : "Download .ics Reminder");
 
     // Save the Date card (already revealed)
-    setText("scratch-title", cfg.scratchCard.title);
-    setText("scratch-sub", cfg.scratchCard.subtitle);
-    setText("scratch-headline", cfg.scratchCard.headline);
-    setText("scratch-date", cfg.scratchCard.date);
-    setText("scratch-time", cfg.scratchCard.time);
-    setText("scratch-note", cfg.scratchCard.note);
+    setText("scratch-title", tr ? tr.scratchTitle : cfg.scratchCard.title);
+    setText("scratch-sub", tr ? tr.scratchSub : cfg.scratchCard.subtitle);
+    setText("scratch-headline", tr ? tr.scratchHeadline : cfg.scratchCard.headline);
+    setText("scratch-date", tr ? tr.scratchDate : cfg.scratchCard.date);
+    setText("scratch-time", tr ? tr.scratchTime : cfg.scratchCard.time);
+    setText("scratch-note", tr ? tr.scratchNote : cfg.scratchCard.note);
 
     // Meet the Couple
-    setText("couple-lead", cfg.couple.blessingsLead);
-    setText("couple-title", cfg.couple.sectionTitle);
+    setText("couple-lead", tr ? tr.coupleLead : cfg.couple.blessingsLead);
+    setText("couple-title", tr ? tr.coupleTitle : cfg.couple.sectionTitle);
     const coupleRow = document.getElementById("couple-row");
     if (coupleRow) {
-      const renderCoupleCard = (p, cls) => `
+      const renderCoupleCard = (p, pTr, cls) => `
         <article class="couple-card reveal ${cls}">
           <div class="jharokha-wrap">
             <div class="jharokha-garland">${SVG.archGarland}</div>
@@ -228,20 +256,20 @@
               </div>
             </div>
           </div>
-          <p class="couple-card__role">${p.role}</p>
-          <h3 class="couple-card__name">${p.fullName}</h3>
+          <p class="couple-card__role">${pTr ? pTr.role : p.role}</p>
+          <h3 class="couple-card__name">${pTr ? pTr.fullName : p.fullName}</h3>
           <div class="couple-card__rule"></div>
-          <p class="couple-card__parents">${p.parents}</p>
+          <p class="couple-card__parents">${pTr ? pTr.parents : p.parents}</p>
         </article>`;
       coupleRow.innerHTML =
-        renderCoupleCard(cfg.couple.groom, "delay-1") +
+        renderCoupleCard(cfg.couple.groom, tr?.groom, "delay-1") +
         `<div class="couple-heart reveal" aria-hidden="true">${SVG.heart}</div>` +
-        renderCoupleCard(cfg.couple.bride, "delay-2");
+        renderCoupleCard(cfg.couple.bride, tr?.bride, "delay-2");
     }
 
     // Our Family
-    setText("family-lead", cfg.family.lead);
-    setText("family-title", cfg.family.title);
+    setText("family-lead", tr ? tr.familyLead : cfg.family.lead);
+    setText("family-title", tr ? tr.familyTitle : cfg.family.title);
     const famContainer = document.getElementById("family-container");
     if (famContainer) {
       const renderGroup = (heading, members) => `
@@ -249,8 +277,9 @@
           <div class="family-group__heading"><span>${heading}</span></div>
           <div class="family-grid">
             ${members
-              .map(
-                (m) => `
+              .map((m) => {
+                const mTr = tr?.familyNames?.[m.role];
+                return `
                 <article class="family-card">
                   <div class="family-arch">
                     <div class="family-arch__inner${m.photo ? " family-arch__inner--photo" : ""}">
@@ -260,31 +289,39 @@
                     </div>
                   </div>
                   <div class="family-nameplate">
-                    <p class="family-nameplate__role">${m.role}</p>
-                    <h4 class="family-nameplate__name">${m.name}</h4>
+                    <p class="family-nameplate__role">${mTr ? mTr.role : m.role}</p>
+                    <h4 class="family-nameplate__name">${mTr ? mTr.name : m.name}</h4>
                   </div>
-                </article>`
-              )
+                </article>`;
+              })
               .join("")}
           </div>
         </div>`;
       famContainer.innerHTML =
-        renderGroup(cfg.family.groomSideTitle, cfg.family.groomSide) +
-        renderGroup(cfg.family.brideSideTitle, cfg.family.brideSide);
+        renderGroup(tr ? tr.groomSideTitle : cfg.family.groomSideTitle, cfg.family.groomSide) +
+        renderGroup(tr ? tr.brideSideTitle : cfg.family.brideSideTitle, cfg.family.brideSide);
     }
 
     // Wedding Events & Festivities (Alternating Vertical Timeline)
-    setText("events-lead", cfg.eventsSection.lead);
-    setText("events-title", cfg.eventsSection.title);
+    setText("events-lead", tr ? tr.eventsLead : cfg.eventsSection.lead);
+    setText("events-title", tr ? tr.eventsTitle : cfg.eventsSection.title);
     const evTimeline = document.getElementById("events-timeline");
     if (evTimeline) {
       evTimeline.innerHTML = cfg.eventsSection.events
         .map((ev, idx) => {
+          const eTr = tr?.events?.[ev.id];
           const isLeft = idx % 2 === 0;
+          const dateShort = eTr ? eTr.dateShort : ev.dateShort;
+          const timeLabel = eTr ? eTr.timeLabel : ev.timeLabel;
+          const timeVal = eTr ? eTr.time : ev.time;
+          const venueName = eTr ? eTr.venueName : ev.venueName;
+          const venueAddr = eTr ? eTr.venueAddress : ev.venueAddress;
+          const dateFull = eTr ? eTr.dateFull : ev.dateFull;
+
           const slats = [
-            { icon: SVG.icons.calendar, text: ev.dateShort },
-            { icon: SVG.icons.clock, text: `${ev.timeLabel} ${ev.time}` },
-            { icon: SVG.icons.pin, text: `${ev.venueName}` }
+            { icon: SVG.icons.calendar, text: dateShort },
+            { icon: SVG.icons.clock, text: `${timeLabel} ${timeVal}` },
+            { icon: SVG.icons.pin, text: venueName }
           ];
           if (ev.dressCode) slats.push({ icon: SVG.icons.shirt, text: `DRESS: ${ev.dressCode}` });
           if (ev.note) slats.push({ icon: SVG.icons.note, text: ev.note });
@@ -298,8 +335,8 @@
                   <div class="wooden-swing">
                     <div class="wooden-plaque">
                       <div class="wooden-plaque__garland">${SVG.plaqueGarland}</div>
-                      <h3 class="wooden-plaque__title">${ev.plaqueTitle}</h3>
-                      <p class="wooden-plaque__sub">${ev.plaqueSubtitle}</p>
+                      <h3 class="wooden-plaque__title">${eTr ? eTr.plaqueTitle : ev.plaqueTitle}</h3>
+                      <p class="wooden-plaque__sub">${eTr ? eTr.plaqueSubtitle : ev.plaqueSubtitle}</p>
                     </div>
                     <div class="wooden-slats">
                       ${slats
@@ -319,16 +356,16 @@
               <div class="event-node" aria-hidden="true">${SVG.mandalaNode(ev.accent)}</div>
 
               <div class="event-info-col">
-                <span class="event-badge">${ev.badge}</span>
+                <span class="event-badge">${eTr ? eTr.badge : ev.badge}</span>
                 <h3 class="event-info__title">
-                  <span>${ev.title}</span>
+                  <span>${eTr ? eTr.title : ev.title}</span>
                   <span class="event-info__title-icon">${SVG.icons[ev.icon] || ""}</span>
                 </h3>
                 <div class="event-info__rule"></div>
                 <ul class="event-meta-list">
-                  <li>${SVG.icons.calendar}<span>${ev.dateFull}</span></li>
-                  <li>${SVG.icons.clock}<span>${ev.timeLabel === "MUHURAT:" ? "Muhurat: " : ""}${ev.time}</span></li>
-                  <li>${SVG.icons.pin}<span><a href="${ev.mapsUrl}" target="_blank" rel="noopener">${ev.venueName}</a>, ${ev.venueAddress}</span></li>
+                  <li>${SVG.icons.calendar}<span>${dateFull}</span></li>
+                  <li>${SVG.icons.clock}<span>${ev.timeLabel === "MUHURAT:" ? `${timeLabel} ` : ""}${timeVal}</span></li>
+                  <li>${SVG.icons.pin}<span><a href="${ev.mapsUrl}" target="_blank" rel="noopener">${venueName}</a>, ${venueAddr}</span></li>
                   ${ev.dressCode ? `<li>${SVG.icons.shirt}<span>Dress Code: <strong>${ev.dressCode}</strong></span></li>` : ""}
                   ${ev.note ? `<li>${SVG.icons.note}<span class="event-meta-note">Note for guests: ${ev.note}</span></li>` : ""}
                 </ul>
@@ -339,20 +376,23 @@
     }
 
     // Venue
-    setText("venue-lead", cfg.venue.lead);
-    setText("venue-title", cfg.venue.title);
-    setText("venue-join-lead", cfg.venue.joinLead);
-    setText("venue-name", cfg.venue.name);
-    setText("venue-address", cfg.venue.address);
-    setText("venue-date", cfg.venue.date);
-    setText("venue-time", cfg.venue.time);
+    setText("venue-lead", tr ? tr.venueLead : cfg.venue.lead);
+    setText("venue-title", tr ? tr.venueTitle : cfg.venue.title);
+    setText("venue-join-lead", tr ? tr.venueJoinLead : cfg.venue.joinLead);
+    setText("venue-name", tr ? tr.venueName : cfg.venue.name);
+    setText("venue-address", tr ? tr.venueAddress : cfg.venue.address);
+    setText("venue-date", tr ? tr.venueDate : cfg.venue.date);
+    setText("venue-time", tr ? tr.venueTime : cfg.venue.time);
+    setText("venue-label-address", tr ? tr.venueLabelAddress : "Address");
+    setText("venue-label-date", tr ? tr.venueLabelDate : "Date");
+    setText("venue-label-time", tr ? tr.venueLabelTime : "Time");
     const dir = document.getElementById("venue-directions");
     if (dir) {
       dir.href = cfg.venue.directionsUrl;
-      dir.textContent = `${cfg.venue.directionsLabel} ›`;
+      dir.textContent = tr ? tr.venueDirections : `${cfg.venue.directionsLabel} ›`;
     }
     const mapFrame = document.getElementById("venue-map");
-    if (mapFrame && cfg.venue.mapEmbedUrl) mapFrame.src = cfg.venue.mapEmbedUrl;
+    if (mapFrame && cfg.venue.mapEmbedUrl && !mapFrame.src) mapFrame.src = cfg.venue.mapEmbedUrl;
     const setIcon = (id, html) => {
       const el = document.getElementById(id);
       if (el) el.innerHTML = html;
@@ -362,28 +402,43 @@
     setIcon("icon-venue-clock", SVG.icons.clock);
 
     // Footer
-    setText("footer-blessing", cfg.footer.blessing);
-    setText("footer-names", cfg.couple.displayTitle);
-    setText("footer-date", cfg.weddingDate.bannerDate);
+    setText("footer-blessing", tr ? tr.footerBlessing : cfg.footer.blessing);
+    setText("footer-names", tr ? tr.displayTitle : cfg.couple.displayTitle);
+    setText("footer-date", tr ? tr.bannerDate : cfg.weddingDate.bannerDate);
     setText("footer-hashtag", cfg.footer.hashtag);
-    setText("footer-credit", cfg.footer.credit);
+    setText("footer-credit", tr ? tr.footerCredit : cfg.footer.credit);
 
     // Populate shared SVG ornaments
     document.querySelectorAll(".js-lotus").forEach((el) => (el.innerHTML = SVG.lotus));
     document.querySelectorAll(".js-side-flora").forEach((el) => (el.innerHTML = SVG.sideFlora));
     document.querySelectorAll(".js-diamond-divider").forEach((el) => (el.innerHTML = DIAMOND_DIVIDER_HTML));
 
-    // Split headings into per-letter reveal spans (matches reference animation)
+    // Per-letter reveal only for English (keep Gujarati ligatures/matras intact!)
     document.querySelectorAll(".js-split-title").forEach((h) => {
       const txt = h.textContent.trim();
-      h.innerHTML = [...txt]
-        .map((ch, i) =>
-          ch === " "
-            ? `<span style="display:inline-block;width:0.34em;"> </span>`
-            : `<span class="char" style="transition-delay:${Math.min(i * 32, 620)}ms">${ch}</span>`
-        )
-        .join("");
+      if (currentLang === "gu") {
+        h.textContent = txt;
+      } else {
+        h.innerHTML = [...txt]
+          .map((ch, i) =>
+            ch === " "
+              ? `<span style="display:inline-block;width:0.34em;"> </span>`
+              : `<span class="char" style="transition-delay:${Math.min(i * 32, 620)}ms">${ch}</span>`
+          )
+          .join("");
+      }
     });
+
+    // Re-observe newly rendered elements so switching language never hides sections below the fold
+    if (window.__svObserver) {
+      document.querySelectorAll(".reveal, .sec-head").forEach((el) => {
+        if (el.getBoundingClientRect().top < window.innerHeight * 0.96) {
+          el.classList.add("is-visible");
+        } else {
+          window.__svObserver.observe(el);
+        }
+      });
+    }
   }
 
   /* ------------------------------------------------------------------
@@ -573,17 +628,17 @@
       };
       requestAnimationFrame(loop);
     },
-    celebrate() {
-      const cx = window.innerWidth / 2;
-      const cy = window.innerHeight * 0.48;
-      const cols = ["#EE6B10", "#FFB732", "#F2D487", "#E87893", "#D4A948"];
-      for (let i = 0; i < 42; i++) {
+    celebrate(originX, originY, count = 48) {
+      const cx = originX ?? window.innerWidth / 2;
+      const cy = originY ?? window.innerHeight * 0.48;
+      const cols = ["#EE6B10", "#FFB732", "#F2D487", "#E87893", "#D93E58", "#F9C2D1"];
+      for (let i = 0; i < count; i++) {
         this.bursts.push({
-          x: cx,
-          y: cy,
-          vx: (Math.random() - 0.5) * 9.5,
-          vy: -2.2 - Math.random() * 7.2,
-          r: 3 + Math.random() * 5,
+          x: cx + (Math.random() - 0.5) * 60,
+          y: cy + (Math.random() - 0.5) * 30,
+          vx: (Math.random() - 0.5) * 11,
+          vy: -2.8 - Math.random() * 8.2,
+          r: 4 + Math.random() * 5.8,
           c: cols[i % cols.length],
           life: 1
         });
@@ -591,35 +646,94 @@
     }
   };
 
+  /* Warm resonant antique brass temple bell chime (pure Web Audio API) */
+  function playTempleBell() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!playTempleBell._ctx) playTempleBell._ctx = new AC();
+      const ctx = playTempleBell._ctx;
+      if (ctx.state === "suspended") ctx.resume();
+      const now = ctx.currentTime;
+      // Rich harmonic partials for an authentic brass temple ghanti bell
+      [
+        { freq: 880, gain: 0.14, decay: 2.3 },
+        { freq: 1760, gain: 0.08, decay: 1.5 },
+        { freq: 2637, gain: 0.05, decay: 1.1 },
+        { freq: 440, gain: 0.07, decay: 2.8 }
+      ].forEach((p) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(p.freq, now);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.exponentialRampToValueAtTime(p.gain, now + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + p.decay);
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + p.decay + 0.05);
+      });
+    } catch (_err) {}
+  }
+
   /* ------------------------------------------------------------------
-     Gateway, Scroll Progress & Observers
+     Gateway, Wax Seal Break, Scroll Parallax & Observers
      ------------------------------------------------------------------ */
   function initGateway() {
     const gate = document.getElementById("gateway");
     const btn = document.getElementById("open-invite-btn");
+    const seal = document.getElementById("wax-seal-btn");
     if (!gate || !btn) return;
-    btn.addEventListener("click", () => {
+    let opened = false;
+
+    const triggerOpen = () => {
+      if (opened) return;
+      opened = true;
       btn.blur();
-      gate.classList.add("is-opening");
-      Music.start();
-      Particles.celebrate();
+      seal?.blur();
+      playTempleBell();
+      if (seal) seal.classList.add("is-cracking");
+      Particles.celebrate(window.innerWidth / 2, window.innerHeight * 0.52, 56);
+
+      // Pause briefly to let the wax seal crack & shimmer before swinging doors
+      setTimeout(() => {
+        gate.classList.add("is-opening");
+        Music.start();
+      }, 310);
+
       setTimeout(() => {
         document.body.classList.remove("gate-locked");
         document.body.classList.add("gate-opened");
-      }, 620);
+      }, 940);
+
       setTimeout(() => {
         gate.classList.add("is-opened");
         gate.inert = true;
         gate.setAttribute("aria-hidden", "true");
-      }, 1750);
-    });
+      }, 2080);
+    };
+
+    btn.addEventListener("click", triggerOpen);
+    seal?.addEventListener("click", triggerOpen);
   }
 
   function initScrollAndObservers() {
     const bar = document.getElementById("scroll-progress");
+    const heroImg = document.getElementById("hero-img");
+    const heroSky = document.querySelector(".hero__sky-stack");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     const updateProgress = () => {
+      const y = window.scrollY;
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      if (bar && max > 0) bar.style.width = `${Math.min(100, (window.scrollY / max) * 100)}%`;
+      if (bar && max > 0) bar.style.width = `${Math.min(100, (y / max) * 100)}%`;
+
+      // Smooth cinematic depth parallax on lakeside palace Hero
+      if (!reduced && y < window.innerHeight * 1.25) {
+        if (heroImg) heroImg.style.setProperty("--parallax-hero", `${Math.round(y * 0.24)}px`);
+        if (heroSky) heroSky.style.transform = `translate3d(0, ${Math.round(y * 0.14)}px, 0)`;
+      }
     };
     window.addEventListener("scroll", updateProgress, { passive: true });
     updateProgress();
@@ -637,6 +751,7 @@
         },
         { threshold: 0.14 }
       );
+      window.__svObserver = io;
       targets.forEach((t) => io.observe(t));
     } else {
       targets.forEach((t) => t.classList.add("is-visible"));
@@ -760,6 +875,30 @@
 
   function initUtilities() {
     document.getElementById("music-btn")?.addEventListener("click", () => Music.toggle());
+
+    // Language toggle (EN | ગુ)
+    document.querySelectorAll(".lang-toggle__btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const next = btn.dataset.lang;
+        if (next === currentLang) return;
+        currentLang = next;
+        try { localStorage.setItem("shubh_vivah_lang", currentLang); } catch (_e) {}
+        hydrate();
+        showToast(currentLang === "gu" ? "ગુજરાતી ભાષા પસંદ કરી" : "Switched to English");
+      });
+    });
+
+    // Tap-to-Shower Petals & Soft Temple Bell Chime
+    const showerBlessings = (e) => {
+      const x = e && e.clientX ? e.clientX : window.innerWidth / 2;
+      const y = e && e.clientY ? e.clientY : window.innerHeight * 0.45;
+      playTempleBell();
+      Particles.celebrate(x, y, 64);
+      const tr = getTextPack();
+      showToast(tr ? tr.showerToast : "Showering blessings & marigold petals! 🌸");
+    };
+    document.getElementById("petal-shower-btn")?.addEventListener("click", () => showerBlessings());
+    document.getElementById("couple")?.addEventListener("dblclick", (e) => showerBlessings(e));
 
     // Share invite
     document.getElementById("share-btn")?.addEventListener("click", async () => {

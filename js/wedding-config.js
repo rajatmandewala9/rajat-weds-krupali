@@ -140,3 +140,100 @@ window.WEDDING_CONFIG = {
     label: "Music"
   }
 };
+
+/**
+ * Gujarati Translation Pack (One-Tap EN | ગુ Language Toggle)
+ */
+window.WEDDING_I18N = {
+  gu: {
+    previewBanner: "શુભ વિવાહ · રાજત અને કૃપાલી",
+    invocation: "॥ શ્રી ગણેશાય નમઃ ॥",
+    tagline: "શુભ લગ્ન આમંત્રણ",
+    displayTitle: "રાજત અને કૃપાલી",
+    groomFirst: "રાજત",
+    brideFirst: "કૃપાલી",
+    openInvite: "આમંત્રણ ખોલો",
+    scrollNow: "નીચે સ્ક્રોલ કરો",
+    musicLabel: "સંગીત",
+    bannerDate: "મંગળવાર, ૨ ફેબ્રુઆરી ૨૦૨૭",
+    bannerVenue: "શ્રી સ્વામિનારાયણ ગુરુકુળ હોલ",
+    countdownHeading: "શુભ ક્ષણોની ગણતરી",
+    cdDays: "દિવસ",
+    cdHours: "કલાક",
+    cdMins: "મિનિટ",
+    cdSecs: "સેકન્ડ",
+    gcalLabel: "ગુગલ કેલેન્ડરમાં ઉમેરો",
+    icsLabel: "કેલેન્ડર રિમાઇન્ડર ડાઉનલોડ કરો",
+    scratchTitle: "તારીખ સાચવી રાખશો",
+    scratchSub: "એક શાહી ઉત્સવની પ્રતીક્ષા",
+    scratchHeadline: "અમે લગ્ન કરી રહ્યા છીએ!",
+    scratchDate: "૨ ફેબ્રુઆરી ૨૦૨૭",
+    scratchTime: "લગ્ન મુહૂર્ત: બપોરે ૨:૦૦ થી ૪:૦૦",
+    scratchNote: "આ તારીખ સાચવી રાખશો અને અમારી ખુશીમાં સહભાગી થશો",
+    coupleLead: "વડીલોના આશીર્વાદ સાથે",
+    coupleTitle: "વર અને વધુ",
+    groom: {
+      role: "વરરાજા",
+      fullName: "રાજત મંડેવાલા",
+      parents: "શ્રી રજનીકાંત ભાઈ મંડેવાલા અને શ્રીમતી રશ્મિકા બેન મંડેવાલાના સુપુત્ર"
+    },
+    bride: {
+      role: "વધુ",
+      fullName: "કૃપાલી ગોહિલ",
+      parents: "સ્વ. શ્રી હેમંત ભાઈ ગોહિલ અને શ્રીમતી ચંપા બેન ગોહિલના સુપુત્રી"
+    },
+    familyLead: "પ્રેમ અને આશીર્વાદ સાથે",
+    familyTitle: "અમારો પરિવાર",
+    groomSideTitle: "વરરાજાનો પરિવાર",
+    brideSideTitle: "વધુનો પરિવાર",
+    familyNames: {
+      "Father of the Groom": { role: "વરરાજાના પિતા", name: "રજનીકાંત ભાઈ મંડેવાલા" },
+      "Mother of the Groom": { role: "વરરાજાના માતા", name: "રશ્મિકા બેન મંડેવાલા" },
+      "Father of the Bride": { role: "વધુના પિતા", name: "સ્વ. હેમંત ભાઈ ગોહિલ" },
+      "Mother of the Bride": { role: "વધુના માતા", name: "ચંપા બેન ગોહિલ" }
+    },
+    eventsLead: "પવિત્ર વિધિઓ અને ઉત્સવો",
+    eventsTitle: "લગ્ન પ્રસંગો",
+    events: {
+      bhojan: {
+        badge: "પ્રસંગ ૦૧",
+        plaqueTitle: "ભોજન",
+        plaqueSubtitle: "સમારંભ",
+        title: "ભોજન સમારંભ",
+        dateFull: "મંગળવાર, ૨ ફેબ્રુઆરી ૨૦૨૭",
+        dateShort: "૨ ફેબ્રુ ૨૦૨૭",
+        timeLabel: "સમય:",
+        time: "બપોરે ૧:૦૦ થી ૩:૦૦",
+        venueName: "શ્રી સ્વામિનારાયણ ગુરુકુળ હોલ",
+        venueAddress: "HDFC બેંકની સામે, સરીગામ રોડ, ભિલાડ વેસ્ટ"
+      },
+      wedding: {
+        badge: "પ્રસંગ ૦૨",
+        plaqueTitle: "શુભ",
+        plaqueSubtitle: "વિવાહ",
+        title: "લગ્ન વિધિ",
+        dateFull: "મંગળવાર, ૨ ફેબ્રુઆરી ૨૦૨૭",
+        dateShort: "૨ ફેબ્રુ ૨૦૨૭",
+        timeLabel: "મુહૂર્ત:",
+        time: "બપોરે ૨:૦૦ થી ૪:૦૦",
+        venueName: "શ્રી સ્વામિનારાયણ ગુરુકુળ હોલ",
+        venueAddress: "HDFC બેંકની સામે, સરીગામ રોડ, ભિલાડ વેસ્ટ"
+      }
+    },
+    venueLead: "જ્યાં હૃદય મળે છે",
+    venueTitle: "લગ્ન સ્થળ",
+    venueJoinLead: "પધારશો અમારા શુભ પ્રસંગે",
+    venueName: "શ્રી સ્વામિનારાયણ ગુરુકુળ હોલ",
+    venueAddress: "HDFC બેંકની સામે, સરીગામ રોડ, ભિલાડ વેસ્ટ",
+    venueDate: "મંગળવાર, ૨ ફેબ્રુઆરી ૨૦૨૭",
+    venueTime: "લગ્ન મુહૂર્ત: બપોરે ૨:૦૦ થી ૪:૦૦",
+    venueLabelAddress: "સરનામું",
+    venueLabelDate: "તારીખ",
+    venueLabelTime: "સમય",
+    venueDirections: "રસ્તો જુઓ ›",
+    footerBlessing: "આપની ગરિમામય ઉપસ્થિતિની પ્રતીક્ષામાં",
+    footerCredit: "શાહી ઉત્સવ માટે પ્રેમથી બનાવેલ",
+    showerToast: "રાજત અને કૃપાલી પર પુષ્પવર્ષા અને આશીર્વાદ! 🌸",
+    coupleHint: "પુષ્પવર્ષા માટે વર-વધુ પર ડબલ ટેપ કરો"
+  }
+};
