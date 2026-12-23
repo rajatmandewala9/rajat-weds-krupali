@@ -1184,19 +1184,6 @@
     document.getElementById("petal-shower-btn")?.addEventListener("click", () => showerBlessings());
     document.getElementById("couple")?.addEventListener("dblclick", (e) => showerBlessings(e));
 
-    // Share invite
-    document.getElementById("share-btn")?.addEventListener("click", async () => {
-      const text = `You are cordially invited to the wedding of ${cfg.couple.displayTitle} on ${cfg.weddingDate.bannerDate}!`;
-      if (navigator.share) {
-        try { await navigator.share({ title: document.title, text, url: location.href }); } catch (_e) {}
-      } else if (navigator.clipboard) {
-        try {
-          await navigator.clipboard.writeText(`${text} ${location.href}`);
-          showToast("Invitation link copied!");
-        } catch (_e) { showToast("Share this page URL with family & friends!"); }
-      }
-    });
-
     // Google Calendar + .ics download
     const w = cfg.weddingDate;
     const gcal = document.getElementById("gcal-link");
