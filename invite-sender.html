@@ -462,7 +462,7 @@
     <!-- Protected Main Console (Hidden until unlocked with PIN) -->
     <div id="protected-console" hidden>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:0.6rem;margin-bottom:0.85rem;flex-wrap:wrap;">
-      <a class="mini-btn" href="./guest-activity">View Detailed Open Log ›</a>
+      <a class="mini-btn" href="./guest-activity">Guest Tracker &amp; Open Log ›</a>
       <button type="button" class="mini-btn" id="lock-page-btn">Lock Page</button>
     </div>
 
@@ -500,49 +500,12 @@
       </div>
     </section>
 
-    <!-- Live Cloudflare D1 Guest View Tracker -->
-    <section class="card" aria-label="Live guest view tracker">
-      <div class="tracker-head">
-        <h2>Live Guest Tracker (D1)</h2>
-        <div class="tracker-tools" id="tracker-tools">
-          <button type="button" class="mini-btn" id="refresh-tracker-btn">Refresh</button>
-          <button type="button" class="mini-btn" id="lock-tracker-btn">Lock</button>
-        </div>
-      </div>
-
-      <!-- Unlocked live stats dashboard -->
-      <div id="tracker-dashboard">
-        <div class="stats-strip">
-          <div class="stat-box">
-            <div class="stat-box__num" id="stat-shared">0</div>
-            <div class="stat-box__label">Shared</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-box__num" id="stat-opened">0</div>
-            <div class="stat-box__label">Opened</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-box__num" id="stat-views">0</div>
-            <div class="stat-box__label">Total Views</div>
-          </div>
-        </div>
-
-        <div class="table-wrap">
-          <table class="tracker-table">
-            <thead>
-              <tr>
-                <th>Guest</th>
-                <th>Status</th>
-                <th>Views</th>
-                <th>Device / City</th>
-                <th>Last Opened</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody id="tracker-tbody"></tbody>
-          </table>
-        </div>
-      </div>
+    <!-- Tracker moved to dedicated page -->
+    <section class="card" style="text-align:center;padding:1.35rem 1.4rem;">
+      <p style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.05rem;font-style:italic;color:var(--ink-muted);margin-bottom:0.8rem;">
+        View all invited guests, open counts, and detailed location &amp; device activity on the dedicated tracker page.
+      </p>
+      <a class="btn btn--maroon" href="./guest-activity">Open Guest Tracker &amp; Activity Log ›</a>
     </section>
     </div>
   </main>
@@ -717,6 +680,7 @@
       }
 
       function renderStats(views, shared) {
+        if (!trackerTbody) return;
         // Merge shared invites + opened views by guest_name
         const map = new Map();
         for (const s of shared) {
@@ -836,17 +800,21 @@
         }
       });
 
-      document.getElementById("refresh-tracker-btn").addEventListener("click", () => {
-        loadStats();
-        showToast("Tracker refreshed!");
-      });
+      const refreshBtn = document.getElementById("refresh-tracker-btn");
+      if (refreshBtn) {
+        refreshBtn.addEventListener("click", () => {
+          loadStats();
+          showToast("Tracker refreshed!");
+        });
+      }
 
       const lockAll = () => {
         activePin = "";
         try { sessionStorage.removeItem(PIN_KEY); } catch (_e) {}
         showPinUnlockPrompt();
       };
-      document.getElementById("lock-tracker-btn").addEventListener("click", lockAll);
+      const lockTrackerBtn = document.getElementById("lock-tracker-btn");
+      if (lockTrackerBtn) lockTrackerBtn.addEventListener("click", lockAll);
       document.getElementById("lock-page-btn").addEventListener("click", lockAll);
 
       guestInput.addEventListener("input", () => { msgEditedManually = false; updatePreviews(); });
