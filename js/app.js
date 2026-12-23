@@ -202,21 +202,27 @@
       guestNameEl.textContent = cleanGuest;
       guestWrap.hidden = false;
 
-      // Silent, non-blocking view log (once per browser session so refreshes don't double-count)
+      // Silent, non-blocking open log (records a new entry with device/location details on every invite open)
       if (cfg.trackerApiUrl && !window.__svTracked) {
         window.__svTracked = true;
-        const sessKey = `sv_tracked_${cleanGuest.toLowerCase()}`;
-        let already = false;
-        try { already = sessionStorage.getItem(sessKey) === "1"; } catch (_e) {}
-        if (!already) {
-          try { sessionStorage.setItem(sessKey, "1"); } catch (_e) {}
-          fetch(`${cfg.trackerApiUrl.replace(/\/$/, "")}/api/track`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ guest: cleanGuest }),
-            keepalive: true
-          }).catch(() => {});
-        }
+        let screenSize = "";
+        try { screenSize = `${window.screen.width}x${window.screen.height}`; } catch (_e) {}
+        let tz = "";
+        try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (_e) {}
+        let ref = "";
+        try { ref = document.referrer || "Direct / WhatsApp"; } catch (_e) {}
+        fetch(`${cfg.trackerApiUrl.replace(/\/$/, "")}/api/track`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            guest: cleanGuest,
+            screen: screenSize,
+            language: navigator.language || "",
+            timezone: tz,
+            referrer: ref
+          }),
+          keepalive: true
+        }).catch(() => {});
       }
     }
 
